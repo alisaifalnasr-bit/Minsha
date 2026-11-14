@@ -4,19 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>طيف اسناكس | منشه دايماً بتبسطك</title>
-  <!-- مكتبة تحويل الفاتورة إلى PDF -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <!-- خط عربى حديث (Cairo) -->
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #ff6f00;
-      --primary-dark: #e65100;
-      --accent: #ffb300;
-      --bg-gradient: linear-gradient(135deg, #fff8f0 0%, #ffe0b2 100%);
+      --primary: #ff5722;
+      --primary-dark: #d84315;
+      --accent: #ffc107;
+      --bg-gradient: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 50%, #ffcc80 100%);
       --card-bg: #ffffff;
-      --text-main: #2d3748;
-      --text-muted: #718096;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --success: #16a34a;
     }
 
     body {
@@ -33,28 +31,27 @@
       margin: auto;
       background: var(--card-bg);
       padding: 25px;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(230, 81, 0, 0.12);
-      border: 1px solid rgba(255, 183, 0, 0.3);
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(216, 67, 21, 0.15);
+      border: 1px solid rgba(255, 193, 7, 0.4);
     }
 
     .header {
       text-align: center;
-      margin-bottom: 25px;
-      position: relative;
+      margin-bottom: 20px;
     }
 
     .logo-container {
-      width: 90px;
-      height: 90px;
-      margin: 0 auto 10px auto;
+      width: 95px;
+      height: 95px;
+      margin: 0 auto 12px auto;
       border-radius: 50%;
-      background: #fff3e0;
+      background: linear-gradient(135deg, #fff8e1, #ffecb3);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(255, 111, 0, 0.2);
-      border: 2px solid var(--accent);
+      box-shadow: 0 6px 16px rgba(255, 87, 34, 0.25);
+      border: 3px solid var(--accent);
       overflow: hidden;
     }
 
@@ -67,62 +64,65 @@
     .shop-title {
       color: var(--primary-dark);
       margin: 0;
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 900;
       letter-spacing: -0.5px;
     }
 
     .slogan {
-      color: #d84315;
-      font-size: 15px;
-      margin-top: 4px;
+      color: #fff;
+      background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+      font-size: 14px;
+      margin-top: 6px;
       font-weight: 700;
-      background: #fff3e0;
       display: inline-block;
-      padding: 4px 14px;
+      padding: 5px 16px;
       border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(255, 87, 34, 0.25);
     }
 
     .notice {
-      background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
-      color: #bf360c;
+      background: #fff8e1;
+      color: #b45309;
       padding: 12px;
       border-radius: 12px;
       font-size: 13px;
       text-align: center;
       margin-bottom: 20px;
-      font-weight: 600;
-      border-right: 4px solid var(--primary);
+      font-weight: 700;
+      border: 1px dashed #f59e0b;
     }
 
     .section-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin: 20px 0 10px 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 22px 0 12px 0;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      border-bottom: 2px solid #fff3e0;
+      padding-bottom: 6px;
     }
 
     label {
       display: block;
-      margin-top: 12px;
+      margin-top: 14px;
       font-weight: 700;
       font-size: 13px;
-      color: #4a5568;
+      color: #334155;
     }
 
     input[type="text"], input[type="tel"], input[type="file"], textarea, select {
       width: 100%;
-      padding: 12px;
+      padding: 12px 14px;
       margin-top: 6px;
-      border: 2px solid #edf2f7;
-      border-radius: 10px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
       box-sizing: border-box;
       font-size: 14px;
       font-family: 'Cairo', sans-serif;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
       background: #f8fafc;
     }
 
@@ -130,95 +130,194 @@
       border-color: var(--primary);
       background: #fff;
       outline: none;
-      box-shadow: 0 0 0 3px rgba(255, 111, 0, 0.15);
+      box-shadow: 0 0 0 4px rgba(255, 87, 34, 0.12);
     }
 
-    /* كروت الأصناف العصرية */
+    /* كروت الأصناف التفاعلية */
     .menu-item {
       background: #ffffff;
       border: 2px solid #f1f5f9;
       padding: 14px;
-      border-radius: 14px;
-      margin-top: 10px;
+      border-radius: 16px;
+      margin-top: 12px;
+      transition: all 0.25s ease;
+    }
+
+    .menu-item.active-item {
+      border-color: var(--primary);
+      background: #fffaf5;
+      box-shadow: 0 4px 14px rgba(255, 87, 34, 0.1);
+    }
+
+    .item-main-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: all 0.2s ease;
     }
 
-    .menu-item:hover {
-      border-color: #ffe0b2;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    .item-info {
+      flex: 1;
+      padding-left: 10px;
     }
 
     .item-info h4 {
       margin: 0 0 4px 0;
-      font-size: 14px;
-      font-weight: 700;
-      color: #1e293b;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
     }
 
     .item-info p {
       margin: 0;
       font-size: 12px;
       color: var(--text-muted);
+      line-height: 1.4;
     }
 
     .item-price {
       color: var(--primary-dark);
-      font-weight: 800;
+      font-weight: 900;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    /* خيارات تفصيل الكمية والسبايسي لكل صنف */
+    .item-options-box {
+      display: none;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #fed7aa;
       font-size: 13px;
-      margin-top: 2px;
     }
 
-    .menu-item input[type="number"] {
-      width: 65px;
-      padding: 8px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 15px;
+    .sub-option-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      background: #fff;
+      padding: 6px 10px;
       border-radius: 8px;
-      border: 2px solid #e2e8f0;
+      border: 1px solid #ffedd5;
     }
 
-    .options-box {
-      background: #fff5f5;
-      border: 1px solid #fed7d7;
-      padding: 12px;
-      border-radius: 12px;
-      margin-top: 15px;
+    .sub-option-row label {
+      margin: 0;
+      font-size: 12px;
+      color: #9a3412;
+      font-weight: 700;
+    }
+
+    /* أزرار التحكم بالكمية + و - */
+    .qty-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--primary-dark);
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      transition: 0.15s;
+    }
+
+    .qty-btn:active {
+      transform: scale(0.92);
+    }
+
+    .qty-btn.plus {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .qty-controls input[type="number"], .sub-qty-input {
+      width: 38px;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #0f172a;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sub-qty-input {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 6px;
+      width: 45px;
+      padding: 4px !important;
     }
 
     .payment-box {
-      background: #f0fff4;
-      border: 1px solid #c6f6d5;
-      padding: 14px;
-      border-radius: 12px;
-      margin-top: 15px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 16px;
+      border-radius: 14px;
+      margin-top: 8px;
     }
 
-    .wallet-notice, .bankk-notice {
+    .payment-notice {
       display: none;
-      margin-top: 10px;
-      padding: 12px;
-      background: #fff5f5;
-      border: 2px dashed #e53e3e;
-      color: #c53030;
+      margin-top: 12px;
+      padding: 14px;
+      background: #ffffff;
+      border: 2px dashed #ef4444;
+      color: #b91c1c;
       font-weight: 700;
-      font-size: 12px;
-      border-radius: 8px;
+      font-size: 13px;
+      border-radius: 12px;
       line-height: 1.6;
     }
 
+    .account-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fef2f2;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      border: 1px solid #fecaca;
+    }
+
+    .copy-btn {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .copy-btn:active {
+      background: #991b1b;
+    }
+
     .summary {
-      background: #fffaf0;
-      border: 1px solid #feebc8;
-      padding: 15px;
-      border-radius: 14px;
-      margin-top: 20px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fde68a;
+      padding: 16px;
+      border-radius: 16px;
+      margin-top: 22px;
       font-size: 14px;
     }
 
@@ -226,86 +325,42 @@
       margin: 8px 0;
       display: flex;
       justify-content: space-between;
-      color: #4a5568;
+      color: #475569;
+      font-weight: 600;
     }
 
     .total {
       font-weight: 900;
       color: var(--primary-dark);
-      font-size: 17px;
-      border-top: 2px dashed #fbd38d;
-      padding-top: 10px;
+      font-size: 18px;
+      border-top: 2px dashed #f59e0b;
+      padding-top: 12px;
       margin-top: 10px;
     }
 
     .submit-btn {
       width: 100%;
-      padding: 14px;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      padding: 16px;
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
       color: white;
       border: none;
-      border-radius: 12px;
-      font-size: 16px;
+      border-radius: 14px;
+      font-size: 17px;
       font-weight: 800;
       margin-top: 20px;
       cursor: pointer;
-      box-shadow: 0 4px 15px rgba(230, 81, 0, 0.3);
-      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+      transition: all 0.25s ease;
       font-family: 'Cairo', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .submit-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(230, 81, 0, 0.4);
-    }
-
-    .submit-btn:disabled {
-      background: #cbd5e1;
-      transform: none;
-      box-shadow: none;
-      cursor: not-allowed;
-    }
-
-    /* قالب الفاتورة PDF العصرية */
-    #invoice-template {
-      display: none;
-      padding: 30px;
-      font-family: 'Cairo', sans-serif;
-      background: #fff;
-      width: 100%;
-      box-sizing: border-box;
-      color: #2d3748;
-    }
-    .pdf-header {
-      text-align: center;
-      border-bottom: 2px solid var(--primary);
-      padding-bottom: 15px;
-      margin-bottom: 20px;
-    }
-    .pdf-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 20px;
-      font-size: 13px;
-    }
-    .pdf-table th, .pdf-table td {
-      border: 1px solid #e2e8f0;
-      padding: 10px;
-      text-align: right;
-    }
-    .pdf-table th {
-      background-color: #fff3e0;
-      color: var(--primary-dark);
-      font-weight: 700;
-    }
-    .pdf-footer {
-      text-align: center;
-      margin-top: 30px;
-      border-top: 1px dashed #cbd5e1;
-      padding-top: 15px;
-      font-size: 13px;
-      color: var(--primary);
-      font-weight: 700;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
     }
   </style>
 </head>
@@ -321,309 +376,456 @@
   </div>
 
   <div class="notice">
-    📍 خدمة التوصيل متوفرة حصرياً داخل مدينة كوستي (رسوم التوصيل الثابتة: 1,000 ج.س)
+    🛵 التوصيل متوفر داخل مدينة كوستي فقط (رسوم التوصيل: 4,000 ج.س)
   </div>
 
   <form id="orderForm">
+    <div class="section-title">📋 بيانات العميل</div>
+
     <label>👤 اسم العميل الكريم:</label>
     <input type="text" id="name" required placeholder="أدخل اسمك الثلاثي">
 
-    <label>📱 رقم الهاتف:</label>
+    <label>📱 رقم الهاتف (واتساب / اتصال):</label>
     <input type="tel" id="phone" required placeholder="مثال: 0912345678">
 
     <label>🏠 طريقة الاستلام:</label>
-    <div style="margin-top: 6px;">
-      <select id="fulfillmentType" onchange="updateFulfillmentOptions(); calculateTotal();">
-        <option value="توصيل">🚚 توصيل للمنزل (داخل مدينة كوستي - 1,000 ج.س)</option>
-        <option value="استلام من المحل">🏪 استلام مباشر من المحل (بدون رسوم توصيل)</option>
-      </select>
-    </div>
+    <select id="fulfillmentType" onchange="handleFulfillmentChange(); calculateTotal();">
+      <option value="توصيل">🚚 توصيل للمنزل (داخل كوستي - 4,000 ج.س)</option>
+      <option value="استلام من المحل">🏪 استلام مباشر من المحل (بدون رسوم توصيل)</option>
+    </select>
 
-    <!-- خانة العنوان تظهر فقط عند اختيار التوصيل -->
     <div id="addressContainer">
-      <label>📍 عنوان التوصيل بالتفصيل (الحي / المعلم البارز):</label>
-      <textarea id="address" rows="2" placeholder="مثال: الحي الشرقي، قرب جامع النور"></textarea>
+      <label>📍 عنوان التوصيل بالتفصيل (الحي / أقرب معلم):</label>
+      <textarea id="address" rows="2" placeholder="مثال: الحي الشرقي، جوار جامع النور"></textarea>
     </div>
 
-    <div class="section-title">🍔 اختر من قائمة منشه الشهية:</div>
+    <div class="section-title">🍔 قائمة منشه الشهية</div>
 
-    <div class="menu-item">
-      <div class="item-info">
-        <h4>منشه</h4>
-        <p>سندوتش بيرقر بطاطس لذيذ</p>
-        <div class="item-price">4,000 ج.س</div>
+    <!-- صنف 0: منشه -->
+    <div class="menu-item" id="card-0">
+      <div class="item-main-row">
+        <div class="item-info">
+          <h4>منشه</h4>
+          <p>سندوتش بيرقر بطاطس لذيذ</p>
+          <div class="item-price">4,000 ج.س</div>
+        </div>
+        <div class="qty-controls">
+          <button type="button" class="qty-btn plus" onclick="changeQty(0, 1)">+</button>
+          <input type="number" class="qty" id="qty-0" data-name="منشه" data-price="4000" min="0" value="0" readonly>
+          <button type="button" class="qty-btn" onclick="changeQty(0, -1)">-</button>
+        </div>
       </div>
-      <input type="number" class="qty" data-name="منشه" data-price="4000" min="0" value="0" onchange="calculateTotal()">
-    </div>
-
-    <div class="menu-item">
-      <div class="item-info">
-        <h4>منشه برو</h4>
-        <p>سندوتش بيرقر بطاطس بالخضار الطازجة</p>
-        <div class="item-price">5,000 ج.س</div>
+      <div class="item-options-box" id="options-0">
+        <div class="sub-option-row">
+          <label>🔥 كم قطعة سبايسي؟</label>
+          <input type="number" class="sub-qty-input" id="spicy-0" min="0" value="0" onchange="validateSubQty(0)">
+        </div>
       </div>
-      <input type="number" class="qty" data-name="منشه برو" data-price="5000" min="0" value="0" onchange="calculateTotal()">
     </div>
 
-    <div class="menu-item">
-      <div class="item-info">
-        <h4>منشه برو ماكس</h4>
-        <p>بيرقر بطاطس بالخضار وجبنة الموزاريلا الغنية</p>
-        <div class="item-price">6,000 ج.س</div>
+    <!-- صنف 1: منشه برو -->
+    <div class="menu-item" id="card-1">
+      <div class="item-main-row">
+        <div class="item-info">
+          <h4>منشه برو</h4>
+          <p>سندوتش بيرقر بطاطس بالخضار الطازجة</p>
+          <div class="item-price">5,000 ج.س</div>
+        </div>
+        <div class="qty-controls">
+          <button type="button" class="qty-btn plus" onclick="changeQty(1, 1)">+</button>
+          <input type="number" class="qty" id="qty-1" data-name="منشه برو" data-price="5000" min="0" value="0" readonly>
+          <button type="button" class="qty-btn" onclick="changeQty(1, -1)">-</button>
+        </div>
       </div>
-      <input type="number" class="qty" data-name="منشه برو ماكس" data-price="6000" min="0" value="0" onchange="calculateTotal()">
-    </div>
-
-    <div class="menu-item">
-      <div class="item-info">
-        <h4>منشه الترا</h4>
-        <p>سندوتش بيرقر بالخضار وجبنة موزاريلا مضاعفة 🔥</p>
-        <div class="item-price">10,000 ج.س</div>
+      <div class="item-options-box" id="options-1">
+        <div class="sub-option-row">
+          <label>🔥 كم قطعة سبايسي؟</label>
+          <input type="number" class="sub-qty-input" id="spicy-1" min="0" value="0" onchange="validateSubQty(1)">
+        </div>
       </div>
-      <input type="number" class="qty" data-name="منشه الترا" data-price="10000" min="0" value="0" onchange="calculateTotal()">
     </div>
 
-    <div class="menu-item">
-      <div class="item-info">
-        <h4>منشه كينج</h4>
-        <p>بيرقر بطاطس باللحمة الشهية 👑</p>
-        <div class="item-price">10,000 ج.س</div>
+    <!-- صنف 2: منشه برو ماكس -->
+    <div class="menu-item" id="card-2">
+      <div class="item-main-row">
+        <div class="item-info">
+          <h4>منشه برو ماكس</h4>
+          <p>بيرقر بطاطس بالخضار وجبنة الموزاريلا الغنية</p>
+          <div class="item-price">6,000 ج.س</div>
+        </div>
+        <div class="qty-controls">
+          <button type="button" class="qty-btn plus" onclick="changeQty(2, 1)">+</button>
+          <input type="number" class="qty" id="qty-2" data-name="منشه برو ماكس" data-price="6000" min="0" value="0" readonly>
+          <button type="button" class="qty-btn" onclick="changeQty(2, -1)">-</button>
+        </div>
       </div>
-      <input type="number" class="qty" data-name="منشه كينج" data-price="10000" min="0" value="0" onchange="calculateTotal()">
-    </div>
-
-    <div class="menu-item">
-      <div class="item-info">
-        <h4>منشه كينج برو</h4>
-        <p>بيرقر بطاطس باللحمه مضاعفة 🔥👑</p>
-        <div class="item-price">15,000 ج.س</div>
+      <div class="item-options-box" id="options-2">
+        <div class="sub-option-row">
+          <label>🔥 كم قطعة سبايسي؟</label>
+          <input type="number" class="sub-qty-input" id="spicy-2" min="0" value="0" onchange="validateSubQty(2)">
+        </div>
       </div>
-      <input type="number" class="qty" data-name="منشه كينج برو" data-price="15000" min="0" value="0" onchange="calculateTotal()">
     </div>
 
-    <div class="menu-item">
-      <div class="item-info">
-        <h4>منشه اسناكس</h4>
-        <p>شبس منشه المقرمش بنكهة الخل والملح المميزة</p>
-        <div class="item-price">2,000 ج.س</div>
+    <!-- صنف 3: منشه الترا -->
+    <div class="menu-item" id="card-3">
+      <div class="item-main-row">
+        <div class="item-info">
+          <h4>منشه الترا</h4>
+          <p>سندوتش بيرقر بالخضار وجبنة موزاريلا مضاعفة 🔥</p>
+          <div class="item-price">10,000 ج.س</div>
+        </div>
+        <div class="qty-controls">
+          <button type="button" class="qty-btn plus" onclick="changeQty(3, 1)">+</button>
+          <input type="number" class="qty" id="qty-3" data-name="منشه الترا" data-price="10000" min="0" value="0" readonly>
+          <button type="button" class="qty-btn" onclick="changeQty(3, -1)">-</button>
+        </div>
       </div>
-      <input type="number" class="qty" data-name="منشه اسناكس" data-price="2000" min="0" value="0" onchange="calculateTotal()">
+      <div class="item-options-box" id="options-3">
+        <div class="sub-option-row">
+          <label>🔥 كم قطعة سبايسي؟</label>
+          <input type="number" class="sub-qty-input" id="spicy-3" min="0" value="0" onchange="validateSubQty(3)">
+        </div>
+      </div>
     </div>
 
-    <div class="options-box">
-      <input type="checkbox" id="isSpicy" style="width: 20px; height: 20px; accent-color: #e53e3e; cursor: pointer;">
-      <label for="isSpicy" style="margin:0; color: #c53030; font-weight: 800; cursor: pointer;">
-        🌶️ إضافة نكهة سبايسي (حار جداً ومميز)
-      </label>
+    <!-- صنف 4: منشه كينج -->
+    <div class="menu-item" id="card-4">
+      <div class="item-main-row">
+        <div class="item-info">
+          <h4>منشه كينج</h4>
+          <p>بيرقر بطاطس باللحمة الشهية</p>
+          <div class="item-price">10,000 ج.س</div>
+        </div>
+        <div class="qty-controls">
+          <button type="button" class="qty-btn plus" onclick="changeQty(4, 1)">+</button>
+          <input type="number" class="qty" id="qty-4" data-name="منشه كينج" data-price="10000" min="0" value="0" readonly>
+          <button type="button" class="qty-btn" onclick="changeQty(4, -1)">-</button>
+        </div>
+      </div>
+      <div class="item-options-box" id="options-4">
+        <div class="sub-option-row">
+          <label>🔥 كم قطعة سبايسي؟</label>
+          <input type="number" class="sub-qty-input" id="spicy-4" min="0" value="0" onchange="validateSubQty(4)">
+        </div>
+      </div>
     </div>
 
-    <label style="margin-top: 15px;">💳 طريقة الدفع:</label>
+    <!-- صنف 5: منشه كينج برو -->
+    <div class="menu-item" id="card-5">
+      <div class="item-main-row">
+        <div class="item-info">
+          <h4>منشه كينج برو</h4>
+          <p>بيرقر بطاطس باللحمة مضاعفة 👑</p>
+          <div class="item-price">15,000 ج.س</div>
+        </div>
+        <div class="qty-controls">
+          <button type="button" class="qty-btn plus" onclick="changeQty(5, 1)">+</button>
+          <input type="number" class="qty" id="qty-5" data-name="منشه كينج برو" data-price="15000" min="0" value="0" readonly>
+          <button type="button" class="qty-btn" onclick="changeQty(5, -1)">-</button>
+        </div>
+      </div>
+      <div class="item-options-box" id="options-5">
+        <div class="sub-option-row">
+          <label>🔥 كم قطعة سبايسي؟</label>
+          <input type="number" class="sub-qty-input" id="spicy-5" min="0" value="0" onchange="validateSubQty(5)">
+        </div>
+      </div>
+    </div>
+
+    <!-- صنف 6: منشه اسناكس -->
+    <div class="menu-item" id="card-6">
+      <div class="item-main-row">
+        <div class="item-info">
+          <h4>منشه اسناكس</h4>
+          <p>شبس منشه المقرمش بنكهة الخل والملح المميزة</p>
+          <div class="item-price">2,000 ج.س</div>
+        </div>
+        <div class="qty-controls">
+          <button type="button" class="qty-btn plus" onclick="changeQty(6, 1)">+</button>
+          <input type="number" class="qty" id="qty-6" data-name="منشه اسناكس" data-price="2000" min="0" value="0" readonly>
+          <button type="button" class="qty-btn" onclick="changeQty(6, -1)">-</button>
+        </div>
+      </div>
+      <div class="item-options-box" id="options-6">
+        <div class="sub-option-row">
+          <label>🔥 كم قطعة سبايسي؟</label>
+          <input type="number" class="sub-qty-input" id="spicy-6" min="0" value="0" onchange="validateSubQty(6)">
+        </div>
+      </div>
+    </div>
+
+    <label>📝 ملاحظات إضافية على الطلب (اختياري):</label>
+    <input type="text" id="notes" placeholder="مثال: كاتشب زيادة، بدون بصل، إلخ...">
+
+    <div class="section-title">💳 الدفع والتأكيد</div>
     <div class="payment-box">
-      <select id="paymentMethod" onchange="togglePaymentNotices()">
+      <select id="paymentMethod" onchange="togglePaymentDetails()">
+        <option value="بنكك">🏦 الدفع من حساب بنكك (رقم الحساب: 2240649)</option>
         <option value="محفظة صاح">📱 تحويل عبر محفظة صاح (07209105766599)</option>
-        <option value="بنكك">🏛️ التحويل من حساب بنكك</option>
-        <option value="الدفع عند الاستلام" id="codOption" style="display:none;">💵 الدفع عند الاستلام (متوفر للاستلام من المحل فقط)</option>
+        <option value="كاش استلام" id="cashOption" style="display: none;">💵 الدفع عند الاستلام (متاح في المحل فقط)</option>
       </select>
 
-      <div id="walletNotice" class="wallet-notice">
-        رقم محفظة صاح: 07209105766599<br>
-        <span style="color: red; font-size: 13px;">⚠️ هام جداً: اكتب رقم الأوردر في خانة التعليق عند التحويل لتأكيد طلبك بسرعة!</span>
+      <!-- تفاصيل بنكك -->
+      <div id="bankNotice" class="payment-notice">
+        <div class="account-box">
+          <span>حساب بنكك: <strong>2240649</strong></span>
+          <button type="button" class="copy-btn" onclick="copyText('2240649', this)">نسخ الرقم</button>
+        </div>
+        <span style="font-size: 12px;">⚠️ أدخل رقم عملية الإشعار (11 رقم) وأرفق صورة/ملف الإشعار:</span>
+        <div style="margin-top: 8px;">
+          <input type="text" id="bankSerialInput" maxlength="11" inputmode="numeric" placeholder="أدخل 11 رقم الخاصة بالإشعار">
+        </div>
+        <div style="margin-top: 8px;">
+          <input type="file" id="bankFile" accept="image/*,.pdf">
+        </div>
       </div>
 
-      <div id="bankkNotice" class="bankkNotice">
-        رقم حساب بنكك: <span style="font-size: 15px; color: #b91c1c;">2240649</span><br><br>
-        <label style="margin-top:0; color:#c53030;">رقم عملية الإشعار كاملة:</label>
-        <input type="text" id="bankkSerial" placeholder="أدخل رقم عملية الإشعار">
-        
-        <label style="margin-top:8px; color:#c53030;">إرفاق صورة الإشعار أو ملف الـ PDF:</label>
-        <input type="file" id="bankkReceipt" accept="image/*,.pdf">
+      <!-- تفاصيل محفظة صاح -->
+      <div id="walletNotice" class="payment-notice">
+        <div class="account-box">
+          <span>محفظة صاح: <strong>07209105766599</strong></span>
+          <button type="button" class="copy-btn" onclick="copyText('07209105766599', this)">نسخ الرقم</button>
+        </div>
+        <span style="font-size: 12px;">⚠️ أدخل رقم عملية الإشعار (11 رقم) وأرفق صورة/ملف الإشعار:</span>
+        <div style="margin-top: 8px;">
+          <input type="text" id="walletSerialInput" maxlength="11" inputmode="numeric" placeholder="أدخل 11 رقم الخاصة بالإشعار">
+        </div>
+        <div style="margin-top: 8px;">
+          <input type="file" id="walletFile" accept="image/*,.pdf">
+        </div>
       </div>
     </div>
 
     <div class="summary">
       <p><span>مجموع الطلبات:</span> <span id="subtotalDisplay">0 ج.س</span></p>
-      <p><span>رسوم التوصيل:</span> <span id="deliveryDisplay">1,000 ج.س</span></p>
-      <p class="total"><span>الإجمالي النهائي:</span> <span id="totalDisplay">1,000 ج.س</span></p>
+      <p><span>رسوم التوصيل:</span> <span id="deliveryDisplay">4,000 ج.س</span></p>
+      <p class="total"><span>الإجمالي النهائي:</span> <span id="totalDisplay">4,000 ج.س</span></p>
     </div>
 
-    <button type="submit" id="submitBtn" class="submit-btn">✨ تأكيد الطلب وإصدار الفاتورة</button>
+    <button type="submit" id="submitBtn" class="submit-btn">
+      <span>📲 إرسال الطلب مباشرة للواتساب</span>
+    </button>
   </form>
 </div>
 
-<!-- قالب الفاتورة PDF المخفي -->
-<div id="invoice-template">
-  <div class="pdf-header">
-    <h2 style="margin:0; color: #e65100; font-size: 22px;">طيف اسناكس</h2>
-    <p style="margin:4px 0; color:#d84315; font-size: 13px; font-weight: 700;">منشه دايماً بتبسطك</p>
-    <p style="margin:0; font-size:11px; color:#666;">خدمة التوصيل داخل مدينة كوستي</p>
-  </div>
-
-  <p style="font-size: 12px; margin: 3px 0;"><strong>رقم الأوردر:</strong> <span id="pdf-serial" style="color: #e65100; font-weight: bold;"></span></p>
-  <p style="font-size: 12px; margin: 3px 0;"><strong>التاريخ:</strong> <span id="pdf-date"></span></p>
-  <p style="font-size: 12px; margin: 3px 0;"><strong>اسم العميل:</strong> <span id="pdf-name"></span></p>
-  <p style="font-size: 12px; margin: 3px 0;"><strong>رقم الهاتف:</strong> <span id="pdf-phone"></span></p>
-  <p style="font-size: 12px; margin: 3px 0;"><strong>الاستلام والعنوان:</strong> <span id="pdf-fulfillment"></span> - <span id="pdf-address"></span></p>
-  <p style="font-size: 12px; margin: 3px 0;"><strong>طريقة الدفع:</strong> <span id="pdf-payment"></span></p>
-  <p style="font-size: 12px; margin: 3px 0;" id="pdf-bankk-row" style="display:none;"><strong>رقم إشعار بنكك:</strong> <span id="pdf-bankk-serial"></span></p>
-  <p style="font-size: 12px; margin: 3px 0;"><strong>المذاق:</strong> <span id="pdf-spicy"></span></p>
-
-  <table class="pdf-table">
-    <thead>
-      <tr>
-        <th>الصنف</th>
-        <th>الكمية</th>
-        <th>الإجمالي</th>
-      </tr>
-    </thead>
-    <tbody id="pdf-items"></tbody>
-  </table>
-
-  <div style="margin-top: 15px; text-align: left; font-size: 13px;">
-    <p style="margin: 2px 0;">المجموع: <span id="pdf-subtotal"></span> ج.س</p>
-    <p style="margin: 2px 0;">التوصيل: <span id="pdf-delivery-fee"></span> ج.س</p>
-    <h3 style="margin: 5px 0; color: #e65100;">الإجمالي النهائي: <span id="pdf-total"></span> ج.س</h3>
-  </div>
-
-  <div class="pdf-footer">
-    شكراً لاختياركم طيف اسناكس! ❤️<br>
-    نتمنى لكم وجبة شهية وهنيئة
-  </div>
-</div>
-
 <script>
-  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyEIxDSa6r1s0cMYyWHCABY4IHm6FHyQ68qZXerfwVmXJrYH6XbSGBvIU6HsK9DN_-E/exec"; 
   const WHATSAPP_NUMBER = "249117399010"; 
 
-  function updateFulfillmentOptions() {
+  function changeQty(index, delta) {
+    const input = document.getElementById(`qty-${index}`);
+    const card = document.getElementById(`card-${index}`);
+    const optionsBox = document.getElementById(`options-${index}`);
+    const spicyInput = document.getElementById(`spicy-${index}`);
+    
+    let currentVal = parseInt(input.value) || 0;
+    let newVal = Math.max(0, currentVal + delta);
+    input.value = newVal;
+
+    if (newVal > 0) {
+      card.classList.add('active-item');
+      optionsBox.style.display = "block";
+      // افتراضياً إذا زادت الكمية نخلي الجديد عادي، لكن لو صفر نصفر السبايسي
+      if (parseInt(spicyInput.value) > newVal) {
+        spicyInput.value = newVal;
+      }
+      spicyInput.max = newVal;
+    } else {
+      card.classList.remove('active-item');
+      optionsBox.style.display = "none";
+      spicyInput.value = 0;
+    }
+    calculateTotal();
+  }
+
+  function validateSubQty(index) {
+    const qtyInput = document.getElementById(`qty-${index}`);
+    const spicyInput = document.getElementById(`spicy-${index}`);
+    let totalQty = parseInt(qtyInput.value) || 0;
+    let spicyQty = parseInt(spicyInput.value) || 0;
+
+    if (spicyQty < 0) spicyInput.value = 0;
+    if (spicyQty > totalQty) {
+      alert("عدد القطع الحارة (السبايسي) لا يمكن أن يتجاوز إجمالي الكمية المطلوبة لهذا الصنف.");
+      spicyInput.value = totalQty;
+    }
+  }
+
+  function copyText(text, btn) {
+    navigator.clipboard.writeText(text).then(() => {
+      const originalText = btn.innerText;
+      btn.innerText = "تم النسخ ✓";
+      btn.style.background = "#16a34a";
+      setTimeout(() => {
+        btn.innerText = originalText;
+        btn.style.background = "#dc2626";
+      }, 2000);
+    });
+  }
+
+  function handleFulfillmentChange() {
     let fulfillment = document.getElementById('fulfillmentType').value;
     let addressContainer = document.getElementById('addressContainer');
     let addressInput = document.getElementById('address');
-    let codOption = document.getElementById('codOption');
+    let cashOption = document.getElementById('cashOption');
     let paymentMethod = document.getElementById('paymentMethod');
     
     if (fulfillment === "استلام من المحل") {
       addressContainer.style.display = "none";
       addressInput.required = false;
       addressInput.value = "استلام مباشر من المحل";
-      codOption.style.display = "block"; // إظهار الدفع عند الاستلام
+      cashOption.style.display = "block"; 
     } else {
       addressContainer.style.display = "block";
       addressInput.required = true;
       addressInput.value = "";
-      codOption.style.display = "none"; // إخفاء الدفع عند الاستلام في حالة التوصيل
-      
-      // إذا كان الخيار المحدد هو الدفع عند الاستلام وتم اختيار التوصيل، قم بتحويله لمحفظة صاح افتراضياً
-      if (paymentMethod.value === "الدفع عند الاستلام") {
-        paymentMethod.value = "محفظة صاح";
-        togglePaymentNotices();
+      cashOption.style.display = "none";
+      if (paymentMethod.value === "كاش استلام") {
+        paymentMethod.value = "بنكك";
       }
     }
+    togglePaymentDetails();
   }
 
   function calculateTotal() {
     let subtotal = 0;
-    document.querySelectorAll('.qty').forEach(input => {
+    for (let i = 0; i <= 6; i++) {
+      let input = document.getElementById(`qty-${i}`);
       let qty = parseInt(input.value) || 0;
       let price = parseInt(input.getAttribute('data-price'));
       subtotal += qty * price;
-    });
+    }
 
     let fulfillment = document.getElementById('fulfillmentType').value;
-    let deliveryFee = (fulfillment === "توصيل") ? 1000 : 0;
+    let deliveryFee = (fulfillment === "توصيل") ? 4000 : 0;
 
     document.getElementById('deliveryDisplay').innerText = deliveryFee.toLocaleString() + " ج.س";
     document.getElementById('subtotalDisplay').innerText = subtotal.toLocaleString() + " ج.س";
     document.getElementById('totalDisplay').innerText = (subtotal + deliveryFee).toLocaleString() + " ج.س";
   }
 
-  function togglePaymentNotices() {
+  function togglePaymentDetails() {
     let paymentMethod = document.getElementById('paymentMethod').value;
     let walletNotice = document.getElementById('walletNotice');
-    let bankkNotice = document.getElementById('bankkNotice');
-    let bankkSerial = document.getElementById('bankkSerial');
-    let bankkReceipt = document.getElementById('bankkReceipt');
+    let bankNotice = document.getElementById('bankNotice');
+    
+    walletNotice.style.display = "none";
+    bankNotice.style.display = "none";
 
-    walletNotice.style.display = (paymentMethod === "محفظة صاح") ? "block" : "none";
-    bankkNotice.style.display = (paymentMethod === "بنكك") ? "block" : "none";
-
-    if (paymentMethod === "بنكك") {
-      bankkSerial.required = true;
-      bankkReceipt.required = true;
-    } else {
-      bankkSerial.required = false;
-      bankkReceipt.required = false;
+    if (paymentMethod === "محفظة صاح") {
+      walletNotice.style.display = "block";
+    } else if (paymentMethod === "بنكك") {
+      bankNotice.style.display = "block";
     }
   }
 
-  // تشغيل عند التحميل لضبط الحالة الابتدائية
+  function generateOrderSerial() {
+    const now = new Date();
+    const timePart = String(now.getHours()).padStart(2, '0') + String(now.getMinutes()).padStart(2, '0');
+    const randomPart = Math.floor(100 + Math.random() * 900);
+    return `TS-${timePart}-${randomPart}`;
+  }
+
   window.onload = function() {
-    updateFulfillmentOptions();
+    handleFulfillmentChange();
     calculateTotal();
-    togglePaymentNotices();
   };
 
-  document.getElementById('orderForm').addEventListener('submit', async function(e) {
+  document.getElementById('orderForm').addEventListener('submit', function(e) {
     e.preventDefault();
     
     let items = [];
-    let detailsText = "";
+    let detailsList = [];
     let subtotal = 0;
 
-    document.querySelectorAll('.qty').forEach(input => {
+    for (let i = 0; i <= 6; i++) {
+      let input = document.getElementById(`qty-${i}`);
       let qty = parseInt(input.value) || 0;
       if (qty > 0) {
         let name = input.getAttribute('data-name');
         let price = parseInt(input.getAttribute('data-price'));
+        let spicyQty = parseInt(document.getElementById(`spicy-${i}`).value) || 0;
+        let normalQty = qty - spicyQty;
+
+        let spicyTextInfo = "";
+        if (spicyQty > 0 && normalQty > 0) {
+          spicyTextInfo = ` (${normalQty} عادي، ${spicyQty} سبايسي 🔥)`;
+        } else if (spicyQty > 0) {
+          spicyTextInfo = ` (الكل سبايسي 🔥)`;
+        } else {
+          spicyTextInfo = ` (عادي)`;
+        }
+
         items.push({ name, qty, price, total: qty * price });
-        detailsText += `${name} (×${qty}) `;
+        detailsList.push(`▪ ${name} (×${qty})${spicyTextInfo} = ${(qty * price).toLocaleString()} ج.س`);
         subtotal += qty * price;
       }
-    });
+    }
 
     if (items.length === 0) {
       alert("الرجاء اختيار صنف واحد على الأقل من القائمة.");
       return;
     }
 
-    let fulfillment = document.getElementById('fulfillmentType').value;
-    let address = document.getElementById('address').value;
-    let deliveryFee = (fulfillment === "توصيل") ? 1000 : 0;
-    let total = subtotal + deliveryFee;
-    let isSpicy = document.getElementById('isSpicy').checked;
     let paymentMethod = document.getElementById('paymentMethod').value;
-    let bankkSerialVal = document.getElementById('bankkSerial').value;
+    let transactionSerial = "";
 
-    const btn = document.getElementById('submitBtn');
-    btn.disabled = true;
-    btn.innerText = "⏳ جاري إرسال الطلب وإصدار الفاتورة...";
+    if (paymentMethod === "بنكك") {
+      transactionSerial = document.getElementById('bankSerialInput').value.trim();
+      let fileInput = document.getElementById('bankFile');
+      if (!/^\d{11}$/.test(transactionSerial)) {
+        alert("الرجاء إدخال رقم عملية الإشعار لحساب بنكك كاملاً ومكوناً من 11 رقماً بالضبط.");
+        return;
+      }
+      if (fileInput.files.length === 0) {
+        alert("الرجاء إرفاق صورة الإشعار أو ملف الـ PDF الخاص بالتحويل.");
+        return;
+      }
+    } else if (paymentMethod === "محفظة صاح") {
+      transactionSerial = document.getElementById('walletSerialInput').value.trim();
+      let fileInput = document.getElementById('walletFile');
+      if (!/^\d{11}$/.test(transactionSerial)) {
+        alert("الرجاء إدخال رقم عملية الإشعار لمحفظة صاح كاملاً ومكوناً من 11 رقماً بالضبط.");
+        return;
+      }
+      if (fileInput.files.length === 0) {
+        alert("الرجاء إرفاق صورة الإشعار أو ملف الـ PDF الخاص بالتحويل.");
+        return;
+      }
+    }
 
-    const orderData = {
-      name: document.getElementById('name').value,
-      phone: document.getElementById('phone').value,
-      fulfillment: fulfillment + " - " + address,
-      details: detailsText,
-      isSpicy: isSpicy,
-      paymentMethod: paymentMethod,
-      bankkSerial: bankkSerialVal,
-      subtotal: subtotal,
-      delivery: deliveryFee,
-      total: total
-    };
+    let fulfillment = document.getElementById('fulfillmentType').value;
+    let address = document.getElementById('address').value.trim();
+    let deliveryFee = (fulfillment === "توصيل") ? 4000 : 0;
+    let total = subtotal + deliveryFee;
+    let notes = document.getElementById('notes').value.trim();
+    let orderSerial = generateOrderSerial();
 
-    try {
-      const response = await fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        body: JSON.stringify(orderData)
-      });
-      const res = await response.json();
+    let messageLines = [
+      `*طلب جديد - طيف اسناكس* 🍔`,
+      `*رقم الأوردر:* \`${orderSerial}\``,
+      `━━━━━━━━━━━━━━`,
+      `*👤 الاسم:* ${document.getElementById('name').value.trim()}`,
+      `*📱 الهاتف:* ${document.getElementById('phone').value.trim()}`,
+      `*🏠 الاستلام:* ${fulfillment}`,
+      fulfillment === "توصيل" ? `*📍 العنوان:* ${address}` : null,
+      `━━━━━━━━━━━━━━`,
+      `*🛒 الأصناف المطلوبة:*`,
+      ...detailsList,
+      notes ? `*📝 ملاحظات:* ${notes}` : null,
+      `━━━━━━━━━━━━━━`,
+      `*💳 طريقة الدفع:* ${paymentMethod}`,
+      transactionSerial ? `*🧾 رقم الإشعار:* ${transactionSerial}\n_(يرجى إرسال صورة/ملف الإشعار في هذه المحادثة لتأكيد الطلب)_` : null,
+      `*🚚 التوصيل:* ${deliveryFee.toLocaleString()} ج.س`,
+      `*💰 الإجمالي النهائي:* *${total.toLocaleString()} ج.س*`
+    ].filter(Boolean).join('\n');
 
-      if (res.result === "success") {
-        const serial = res.serial;
-        const date = res.date;
+    const encodedMsg = encodeURIComponent(messageLines);
+    const whatsappUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodedMsg}`;
+    
+    window.location.assign(whatsappUrl);
+  });
+</script>
 
-        // تعبئة الفاتورة للـ PDF
-        document.getElementById('pdf-serial').innerText = serial;
-        document.getElementById('pdf-date').innerText = date;
-        document.getElementById('pdf-name').innerText = orderData.name;
-        document.getElementById('pdf-phone').innerText = orderData.phone;
-        document.getElementById('pdf-fulfillment').innerTex
+</body>
+</html>
