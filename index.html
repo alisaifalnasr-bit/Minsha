@@ -1,831 +1,1502 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>طيف اسناكس | منشه دايماً بتبسطك</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مجموعة طيف | المتجر الإلكتروني المتكامل</title>
+
+  <!-- استيراد خط Tajawal و Cairo العربي الأنيق -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- مكتبة Tailwind CSS للتصميم المتجاوب والحديث -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- مكتبة الأيقونات Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- إعدادات الألوان والخطوط المخصصة لهوية طيف -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Tajawal', 'Cairo', 'sans-serif'],
+            display: ['Cairo', 'Tajawal', 'sans-serif'],
+          },
+          colors: {
+            taif: {
+              dark: '#121110',
+              charcoal: '#1E1C1A',
+              gold: '#D4AF37',
+              goldLight: '#F3E5AB',
+              goldDark: '#AA8219',
+              heritage: '#8B1E1E',
+              heritageLight: '#FDF2F2',
+              cream: '#FAF8F5',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    :root {
-      --primary: #ff5722;
-      --primary-dark: #d84315;
-      --accent: #ffc107;
-      --bg-gradient: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 50%, #ffcc80 100%);
-      --card-bg: #ffffff;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
-      --success: #16a34a;
+    /* تحسينات بصرية وتمرير ناعم */
+    html {
+      scroll-behavior: smooth;
     }
-
     body {
-      font-family: 'Cairo', sans-serif;
-      background: var(--bg-gradient);
-      margin: 0;
-      padding: 15px;
-      color: var(--text-main);
-      min-height: 100vh;
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      background-color: #FAF8F5;
+      color: #1E1C1A;
     }
-
-    .container {
-      max-width: 520px;
-      margin: auto;
-      background: var(--card-bg);
-      padding: 25px;
-      border-radius: 24px;
-      box-shadow: 0 15px 35px rgba(216, 67, 21, 0.15);
-      border: 1px solid rgba(255, 193, 7, 0.4);
-    }
-
-    .header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .logo-container {
-      width: 95px;
-      height: 95px;
-      margin: 0 auto 12px auto;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #fff8e1, #ffecb3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 16px rgba(255, 87, 34, 0.25);
-      border: 3px solid var(--accent);
-      overflow: hidden;
-    }
-
-    .logo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .shop-title {
-      color: var(--primary-dark);
-      margin: 0;
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: -0.5px;
-    }
-
-    .slogan {
-      color: #fff;
-      background: linear-gradient(90deg, var(--primary), var(--primary-dark));
-      font-size: 14px;
-      margin-top: 6px;
-      font-weight: 700;
-      display: inline-block;
-      padding: 5px 16px;
-      border-radius: 20px;
-      box-shadow: 0 4px 10px rgba(255, 87, 34, 0.25);
-    }
-
-    .notice {
-      background: #fff8e1;
-      color: #b45309;
-      padding: 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      text-align: center;
-      margin-bottom: 20px;
-      font-weight: 700;
-      border: 1px dashed #f59e0b;
-    }
-
-    .section-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin: 22px 0 12px 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      border-bottom: 2px solid #fff3e0;
-      padding-bottom: 6px;
-    }
-
-    label {
-      display: block;
-      margin-top: 14px;
-      font-weight: 700;
-      font-size: 13px;
-      color: #334155;
-    }
-
-    input[type="text"], input[type="tel"], input[type="file"], textarea, select {
-      width: 100%;
-      padding: 12px 14px;
-      margin-top: 6px;
-      border: 2px solid #e2e8f0;
-      border-radius: 12px;
-      box-sizing: border-box;
-      font-size: 14px;
-      font-family: 'Cairo', sans-serif;
-      transition: all 0.25s ease;
-      background: #f8fafc;
-    }
-
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--primary);
-      background: #fff;
-      outline: none;
-      box-shadow: 0 0 0 4px rgba(255, 87, 34, 0.12);
-    }
-
-    /* كروت الأصناف التفاعلية */
-    .menu-item {
-      background: #ffffff;
-      border: 2px solid #f1f5f9;
-      padding: 14px;
-      border-radius: 16px;
-      margin-top: 12px;
-      transition: all 0.25s ease;
-    }
-
-    .menu-item.active-item {
-      border-color: var(--primary);
-      background: #fffaf5;
-      box-shadow: 0 4px 14px rgba(255, 87, 34, 0.1);
-    }
-
-    .item-main-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .item-info {
-      flex: 1;
-      padding-left: 10px;
-    }
-
-    .item-info h4 {
-      margin: 0 0 4px 0;
-      font-size: 15px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .item-info p {
-      margin: 0;
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    .item-price {
-      color: var(--primary-dark);
-      font-weight: 900;
-      font-size: 14px;
-      margin-top: 4px;
-    }
-
-    /* خيارات تفصيل الكمية والسبايسي لكل صنف */
-    .item-options-box {
+    /* إخفاء شريط التمرير الأفقي في شريط التصنيفات مع إبقاء التمرير فعالاً */
+    .no-scrollbar::-webkit-scrollbar {
       display: none;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed #fed7aa;
-      font-size: 13px;
     }
-
-    .sub-option-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 8px;
-      background: #fff;
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid #ffedd5;
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
-
-    .sub-option-row label {
-      margin: 0;
-      font-size: 12px;
-      color: #9a3412;
-      font-weight: 700;
+    /* تأثير التدرج الذهبي الفاخر */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8219 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-
-    /* أزرار التحكم بالكمية + و - */
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      background: #f1f5f9;
-      border-radius: 12px;
-      padding: 4px;
-      border: 1px solid #e2e8f0;
-    }
-
-    .qty-btn {
-      width: 32px;
-      height: 32px;
-      border: none;
-      border-radius: 8px;
-      background: #fff;
-      color: var(--primary-dark);
-      font-size: 18px;
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-      transition: 0.15s;
-    }
-
-    .qty-btn:active {
-      transform: scale(0.92);
-    }
-
-    .qty-btn.plus {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .qty-controls input[type="number"], .sub-qty-input {
-      width: 38px;
-      border: none;
-      background: transparent;
-      text-align: center;
-      font-weight: 800;
-      font-size: 15px;
-      color: #0f172a;
-      padding: 0;
-      margin: 0;
-    }
-
-    .sub-qty-input {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1 !important;
-      border-radius: 6px;
-      width: 45px;
-      padding: 4px !important;
-    }
-
-    .payment-box {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      padding: 16px;
-      border-radius: 14px;
-      margin-top: 8px;
-    }
-
-    .payment-notice {
-      display: none;
-      margin-top: 12px;
-      padding: 14px;
-      background: #ffffff;
-      border: 2px dashed #ef4444;
-      color: #b91c1c;
-      font-weight: 700;
-      font-size: 13px;
-      border-radius: 12px;
-      line-height: 1.6;
-    }
-
-    .account-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #fef2f2;
-      padding: 8px 12px;
-      border-radius: 8px;
-      margin-bottom: 8px;
-      border: 1px solid #fecaca;
-    }
-
-    .copy-btn {
-      background: #dc2626;
-      color: #fff;
-      border: none;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: 'Cairo', sans-serif;
-    }
-
-    .copy-btn:active {
-      background: #991b1b;
-    }
-
-    .summary {
-      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-      border: 1px solid #fde68a;
-      padding: 16px;
-      border-radius: 16px;
-      margin-top: 22px;
-      font-size: 14px;
-    }
-
-    .summary p {
-      margin: 8px 0;
-      display: flex;
-      justify-content: space-between;
-      color: #475569;
-      font-weight: 600;
-    }
-
-    .total {
-      font-weight: 900;
-      color: var(--primary-dark);
-      font-size: 18px;
-      border-top: 2px dashed #f59e0b;
-      padding-top: 12px;
-      margin-top: 10px;
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 16px;
-      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
-      color: white;
-      border: none;
-      border-radius: 14px;
-      font-size: 17px;
-      font-weight: 800;
-      margin-top: 20px;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
-      transition: all 0.25s ease;
-      font-family: 'Cairo', sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .submit-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #E5C158 0%, #D4AF37 55%, #B58E22 100%);
     }
   </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col selection:bg-taif-gold selection:text-taif-dark">
 
-<div class="container">
-  <div class="header">
-    <div class="logo-container">
-      <img src="logo.png" alt="طيف اسناكس" class="logo" onerror="this.style.display='none'">
-    </div>
-    <h1 class="shop-title">طيف اسناكس</h1>
-    <div class="slogan">منشه دايماً بتبسطك ✨</div>
-  </div>
+  <!-- =====================================================================
+       1. الشريط العلوي (Header & Navigation)
+  ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-taif-dark/95 backdrop-blur-md border-b border-taif-gold/30 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        
+        <!-- الشعار واسم المجموعة -->
+        <a href="#top" onclick="selectCategory('all')" class="flex items-center gap-3 group shrink-0">
+          <!-- شعار طيف الذهبي الخطي بصيغة SVG عالية الدقة -->
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-taif-charcoal to-black border border-taif-gold/50 flex items-center justify-center shadow-md group-hover:border-taif-gold transition-all">
+            <svg viewBox="0 0 100 120" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="taifGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F7E7A9"/>
+                  <stop offset="50%" stop-color="#D4AF37"/>
+                  <stop offset="100%" stop-color="#9A7214"/>
+                </linearGradient>
+              </defs>
+              <!-- تجريد خطي مستوحى من شعار طيف الذهبي -->
+              <path d="M56 12C45 28 45 48 56 64C67 80 82 78 82 65C82 54 68 52 56 62" stroke="url(#taifGoldGrad)" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M44 20C33 36 35 55 46 68" stroke="url(#taifGoldGrad)" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M32 32C24 46 28 62 39 72" stroke="url(#taifGoldGrad)" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M62 68C62 88 46 102 30 98C16 94 14 78 24 68C32 60 44 65 44 74C44 82 35 84 30 79" stroke="url(#taifGoldGrad)" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="23" cy="54" r="4" fill="url(#taifGoldGrad)"/>
+              <circle cx="43" cy="88" r="3.5" fill="url(#taifGoldGrad)"/>
+              <circle cx="52" cy="88" r="3.5" fill="url(#taifGoldGrad)"/>
+            </svg>
+          </div>
+          <div>
+            <h1 id="headerBrandName" class="font-display font-extrabold text-xl sm:text-2xl gold-gradient-text tracking-wide leading-tight">
+              مجموعة طيف
+            </h1>
+            <p class="text-[11px] sm:text-xs text-stone-400">فخامة المناسبات • ضيافة • إبداع • تقنية • شركاء</p>
+          </div>
+        </a>
 
-  <div class="notice">
-    🛵 التوصيل متوفر داخل مدينة كوستي فقط (رسوم التوصيل: 4,000 ج.س)
-  </div>
-
-  <form id="orderForm">
-    <div class="section-title">📋 بيانات العميل</div>
-
-    <label>👤 اسم العميل الكريم:</label>
-    <input type="text" id="name" required placeholder="أدخل اسمك الثلاثي">
-
-    <label>📱 رقم الهاتف (واتساب / اتصال):</label>
-    <input type="tel" id="phone" required placeholder="مثال: 0912345678">
-
-    <label>🏠 طريقة الاستلام:</label>
-    <select id="fulfillmentType" onchange="handleFulfillmentChange(); calculateTotal();">
-      <option value="توصيل">🚚 توصيل للمنزل (داخل كوستي - 4,000 ج.س)</option>
-      <option value="استلام من المحل">🏪 استلام مباشر من المحل (بدون رسوم توصيل)</option>
-    </select>
-
-    <div id="addressContainer">
-      <label>📍 عنوان التوصيل بالتفصيل (الحي / أقرب معلم):</label>
-      <textarea id="address" rows="2" placeholder="مثال: الحي الشرقي، جوار جامع النور"></textarea>
-    </div>
-
-    <div class="section-title">🍔 قائمة منشه الشهية</div>
-
-    <!-- صنف 0: منشه -->
-    <div class="menu-item" id="card-0">
-      <div class="item-main-row">
-        <div class="item-info">
-          <h4>منشه</h4>
-          <p>سندوتش بيرقر بطاطس لذيذ</p>
-          <div class="item-price">4,000 ج.س</div>
+        <!-- شريط البحث (للشاشات المتوسطة والكبيرة) -->
+        <div class="hidden md:flex flex-1 max-w-md mx-4">
+          <div class="relative w-full">
+            <input
+              type="text"
+              id="desktopSearchInput"
+              oninput="handleSearch(this.value)"
+              placeholder="ابحث عن منتج، باقة، جرتق، كوشة، أو متجر شريك..."
+              class="w-full bg-taif-charcoal/90 text-white placeholder-stone-400 text-sm rounded-2xl py-2.5 pr-10 pl-4 border border-stone-700 focus:border-taif-gold focus:outline-none transition-all"
+            />
+            <i class="ph ph-magnifying-glass text-taif-gold text-lg absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+          </div>
         </div>
-        <div class="qty-controls">
-          <button type="button" class="qty-btn plus" onclick="changeQty(0, 1)">+</button>
-          <input type="number" class="qty" id="qty-0" data-name="منشه" data-price="4000" min="0" value="0" readonly>
-          <button type="button" class="qty-btn" onclick="changeQty(0, -1)">-</button>
-        </div>
-      </div>
-      <div class="item-options-box" id="options-0">
-        <div class="sub-option-row">
-          <label>🔥 كم قطعة سبايسي؟</label>
-          <input type="number" class="sub-qty-input" id="spicy-0" min="0" value="0" onchange="validateSubQty(0)">
-        </div>
-      </div>
-    </div>
 
-    <!-- صنف 1: منشه برو -->
-    <div class="menu-item" id="card-1">
-      <div class="item-main-row">
-        <div class="item-info">
-          <h4>منشه برو</h4>
-          <p>سندوتش بيرقر بطاطس بالخضار الطازجة</p>
-          <div class="item-price">5,000 ج.س</div>
-        </div>
-        <div class="qty-controls">
-          <button type="button" class="qty-btn plus" onclick="changeQty(1, 1)">+</button>
-          <input type="number" class="qty" id="qty-1" data-name="منشه برو" data-price="5000" min="0" value="0" readonly>
-          <button type="button" class="qty-btn" onclick="changeQty(1, -1)">-</button>
-        </div>
-      </div>
-      <div class="item-options-box" id="options-1">
-        <div class="sub-option-row">
-          <label>🔥 كم قطعة سبايسي؟</label>
-          <input type="number" class="sub-qty-input" id="spicy-1" min="0" value="0" onchange="validateSubQty(1)">
-        </div>
-      </div>
-    </div>
+        <!-- أزرار الإجراءات السريعة (رابط طيف اسناكس + سلة التسوق) -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- زر صفحة طيف اسناكس المستقلة -->
+          <a
+            id="headerSnacksLink"
+            href="taif-snacks.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 text-xs sm:text-sm font-bold transition-all"
+            title="الانتقال إلى صفحة طيف اسناكس المستقلة"
+          >
+            <i class="ph-fill ph-cookie text-base text-amber-400"></i>
+            <span>صفحة طيف اسناكس</span>
+            <i class="ph ph-arrow-up-left text-xs"></i>
+          </a>
 
-    <!-- صنف 2: منشه برو ماكس -->
-    <div class="menu-item" id="card-2">
-      <div class="item-main-row">
-        <div class="item-info">
-          <h4>منشه برو ماكس</h4>
-          <p>بيرقر بطاطس بالخضار وجبنة الموزاريلا الغنية</p>
-          <div class="item-price">6,000 ج.س</div>
-        </div>
-        <div class="qty-controls">
-          <button type="button" class="qty-btn plus" onclick="changeQty(2, 1)">+</button>
-          <input type="number" class="qty" id="qty-2" data-name="منشه برو ماكس" data-price="6000" min="0" value="0" readonly>
-          <button type="button" class="qty-btn" onclick="changeQty(2, -1)">-</button>
+          <!-- زر سلة التسوق الموحدة -->
+          <button
+            onclick="toggleCart(true)"
+            class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl gold-gradient-bg text-taif-dark font-bold text-sm shadow-md hover:brightness-105 active:scale-95 transition-all"
+          >
+            <i class="ph-fill ph-list-checks text-lg"></i>
+            <span class="hidden sm:inline">قائمة الطلبات</span>
+            <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-taif-dark text-taif-gold text-xs font-extrabold">
+              0
+            </span>
+          </button>
         </div>
       </div>
-      <div class="item-options-box" id="options-2">
-        <div class="sub-option-row">
-          <label>🔥 كم قطعة سبايسي؟</label>
-          <input type="number" class="sub-qty-input" id="spicy-2" min="0" value="0" onchange="validateSubQty(2)">
+
+      <!-- شريط البحث للموبايل -->
+      <div class="pb-3 md:hidden">
+        <div class="relative w-full">
+          <input
+            type="text"
+            id="mobileSearchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="ابحث في منتجات مجموعة طيف والشركاء..."
+            class="w-full bg-taif-charcoal text-white placeholder-stone-400 text-sm rounded-xl py-2 pr-9 pl-3 border border-stone-700 focus:border-taif-gold focus:outline-none"
+          />
+          <i class="ph ph-magnifying-glass text-taif-gold text-base absolute right-3 top-1/2 -translate-y-1/2"></i>
         </div>
       </div>
     </div>
+  </header>
 
-    <!-- صنف 3: منشه الترا -->
-    <div class="menu-item" id="card-3">
-      <div class="item-main-row">
-        <div class="item-info">
-          <h4>منشه الترا</h4>
-          <p>سندوتش بيرقر بالخضار وجبنة موزاريلا مضاعفة 🔥</p>
-          <div class="item-price">10,000 ج.س</div>
-        </div>
-        <div class="qty-controls">
-          <button type="button" class="qty-btn plus" onclick="changeQty(3, 1)">+</button>
-          <input type="number" class="qty" id="qty-3" data-name="منشه الترا" data-price="10000" min="0" value="0" readonly>
-          <button type="button" class="qty-btn" onclick="changeQty(3, -1)">-</button>
-        </div>
-      </div>
-      <div class="item-options-box" id="options-3">
-        <div class="sub-option-row">
-          <label>🔥 كم قطعة سبايسي؟</label>
-          <input type="number" class="sub-qty-input" id="spicy-3" min="0" value="0" onchange="validateSubQty(3)">
-        </div>
-      </div>
-    </div>
+  <!-- =====================================================================
+       2. الواجهة الترحيبية (Hero Section) بالنص المعتمد
+  ===================================================================== -->
+  <section id="top" class="relative bg-taif-dark text-white overflow-hidden border-b border-taif-gold/25">
+    <!-- زخارف خلفية ناعمة -->
+    <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(circle at 20% 30%, #D4AF37 0%, transparent 45%), radial-gradient(circle at 80% 70%, #8B1E1E 0%, transparent 45%);"></div>
 
-    <!-- صنف 4: منشه كينج -->
-    <div class="menu-item" id="card-4">
-      <div class="item-main-row">
-        <div class="item-info">
-          <h4>منشه كينج</h4>
-          <p>بيرقر بطاطس باللحمة الشهية</p>
-          <div class="item-price">10,000 ج.س</div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-taif-gold/15 border border-taif-gold/40 text-taif-goldLight text-xs sm:text-sm font-semibold mb-4">
+          <i class="ph-fill ph-sparkle text-taif-gold"></i>
+          <span>منصة واحدة تجمع 5 عوالم متكاملة بإدارة وتوصيل طيف</span>
         </div>
-        <div class="qty-controls">
-          <button type="button" class="qty-btn plus" onclick="changeQty(4, 1)">+</button>
-          <input type="number" class="qty" id="qty-4" data-name="منشه كينج" data-price="10000" min="0" value="0" readonly>
-          <button type="button" class="qty-btn" onclick="changeQty(4, -1)">-</button>
-        </div>
-      </div>
-      <div class="item-options-box" id="options-4">
-        <div class="sub-option-row">
-          <label>🔥 كم قطعة سبايسي؟</label>
-          <input type="number" class="sub-qty-input" id="spicy-4" min="0" value="0" onchange="validateSubQty(4)">
+
+        <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl leading-tight mb-4">
+          أهلاً بكم في <span class="gold-gradient-text">مجموعة طيف</span>
+        </h2>
+
+        <!-- النص التعريفي المعتمد للمجموعة -->
+        <p id="heroDescription" class="text-stone-200 text-base sm:text-lg leading-relaxed mb-7">
+          مجموعة طيف — مساحة متكاملة تجمع بين أصالة المناسبات والتراث السوداني، ونكهات الضيافة، وإبداع الأطفال، وحلول التقنية، ومنتجات شركائنا الموثوقين تحت إدارة واحدة تهتم بأدق التفاصيل وتوصيل الطلبات.
+        </p>
+
+        <!-- أزرار الاختصار السريعة -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#store-section" onclick="selectCategory('all')" class="px-5 py-3 rounded-2xl gold-gradient-bg text-taif-dark font-bold text-sm sm:text-base shadow-lg hover:brightness-105 transition-all inline-flex items-center gap-2">
+            <i class="ph-fill ph-storefront text-lg"></i>
+            <span>تصفح جميع الأقسام</span>
+          </a>
+          <a href="#store-section" onclick="selectCategory('decor-heritage')" class="px-5 py-3 rounded-2xl bg-taif-heritage/90 hover:bg-taif-heritage text-white border border-red-400/30 font-bold text-sm sm:text-base transition-all inline-flex items-center gap-2">
+            <i class="ph-fill ph-crown text-lg text-taif-goldLight"></i>
+            <span>الديكور والعديل والزين</span>
+          </a>
+          <button onclick="openPartnerInfoModal()" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold text-sm sm:text-base transition-all inline-flex items-center gap-2">
+            <i class="ph-fill ph-handshake text-lg text-taif-gold"></i>
+            <span>انضم إلى شركاء طيف</span>
+          </button>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- صنف 5: منشه كينج برو -->
-    <div class="menu-item" id="card-5">
-      <div class="item-main-row">
-        <div class="item-info">
-          <h4>منشه كينج برو</h4>
-          <p>بيرقر بطاطس باللحمة مضاعفة 👑</p>
-          <div class="item-price">15,000 ج.س</div>
-        </div>
-        <div class="qty-controls">
-          <button type="button" class="qty-btn plus" onclick="changeQty(5, 1)">+</button>
-          <input type="number" class="qty" id="qty-5" data-name="منشه كينج برو" data-price="15000" min="0" value="0" readonly>
-          <button type="button" class="qty-btn" onclick="changeQty(5, -1)">-</button>
-        </div>
-      </div>
-      <div class="item-options-box" id="options-5">
-        <div class="sub-option-row">
-          <label>🔥 كم قطعة سبايسي؟</label>
-          <input type="number" class="sub-qty-input" id="spicy-5" min="0" value="0" onchange="validateSubQty(5)">
-        </div>
+  <!-- =====================================================================
+       3. شريط التنقل بين الأقسام الخمسة (Sticky Category Tabs)
+  ===================================================================== -->
+  <nav id="store-section" class="sticky top-[80px] md:top-[80px] z-30 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div id="categoryTabsContainer" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1">
+        <!-- يتم توليد أزرار الأقسام الخمسة ديناميكياً من كائن البيانات -->
       </div>
     </div>
+  </nav>
 
-    <!-- صنف 6: منشه اسناكس -->
-    <div class="menu-item" id="card-6">
-      <div class="item-main-row">
-        <div class="item-info">
-          <h4>منشه اسناكس</h4>
-          <p>شبس منشه المقرمش بنكهة الخل والملح المميزة</p>
-          <div class="item-price">2,000 ج.س</div>
-        </div>
-        <div class="qty-controls">
-          <button type="button" class="qty-btn plus" onclick="changeQty(6, 1)">+</button>
-          <input type="number" class="qty" id="qty-6" data-name="منشه اسناكس" data-price="2000" min="0" value="0" readonly>
-          <button type="button" class="qty-btn" onclick="changeQty(6, -1)">-</button>
-        </div>
-      </div>
-      <div class="item-options-box" id="options-6">
-        <div class="sub-option-row">
-          <label>🔥 كم قطعة سبايسي؟</label>
-          <input type="number" class="sub-qty-input" id="spicy-6" min="0" value="0" onchange="validateSubQty(6)">
-        </div>
-      </div>
-    </div>
-
-    <label>📝 ملاحظات إضافية على الطلب (اختياري):</label>
-    <input type="text" id="notes" placeholder="مثال: كاتشب زيادة، بدون بصل، إلخ...">
-
-    <div class="section-title">💳 الدفع والتأكيد</div>
-    <div class="payment-box">
-      <select id="paymentMethod" onchange="togglePaymentDetails()">
-        <option value="بنكك">🏦 الدفع من حساب بنكك (رقم الحساب: 2240649)</option>
-        <option value="محفظة صاح">📱 تحويل عبر محفظة صاح (07209105766599)</option>
-        <option value="كاش استلام" id="cashOption" style="display: none;">💵 الدفع عند الاستلام (متاح في المحل فقط)</option>
-      </select>
-
-      <!-- تفاصيل بنكك -->
-      <div id="bankNotice" class="payment-notice">
-        <div class="account-box">
-          <span>حساب بنكك: <strong>2240649</strong></span>
-          <button type="button" class="copy-btn" onclick="copyText('2240649', this)">نسخ الرقم</button>
-        </div>
-        <span style="font-size: 12px;">⚠️ أدخل رقم عملية الإشعار (11 رقم) وأرفق صورة/ملف الإشعار:</span>
-        <div style="margin-top: 8px;">
-          <input type="text" id="bankSerialInput" maxlength="11" inputmode="numeric" placeholder="أدخل 11 رقم الخاصة بالإشعار">
-        </div>
-        <div style="margin-top: 8px;">
-          <input type="file" id="bankFile" accept="image/*,.pdf">
-        </div>
-      </div>
-
-      <!-- تفاصيل محفظة صاح -->
-      <div id="walletNotice" class="payment-notice">
-        <div class="account-box">
-          <span>محفظة صاح: <strong>07209105766599</strong></span>
-          <button type="button" class="copy-btn" onclick="copyText('07209105766599', this)">نسخ الرقم</button>
-        </div>
-        <span style="font-size: 12px;">⚠️ أدخل رقم عملية الإشعار (11 رقم) وأرفق صورة/ملف الإشعار:</span>
-        <div style="margin-top: 8px;">
-          <input type="text" id="walletSerialInput" maxlength="11" inputmode="numeric" placeholder="أدخل 11 رقم الخاصة بالإشعار">
-        </div>
-        <div style="margin-top: 8px;">
-          <input type="file" id="walletFile" accept="image/*,.pdf">
-        </div>
-      </div>
-    </div>
-
-    <div class="summary">
-      <p><span>مجموع الطلبات:</span> <span id="subtotalDisplay">0 ج.س</span></p>
-      <p><span>رسوم التوصيل:</span> <span id="deliveryDisplay">4,000 ج.س</span></p>
-      <p class="total"><span>الإجمالي النهائي:</span> <span id="totalDisplay">4,000 ج.س</span></p>
-    </div>
-
-    <button type="submit" id="submitBtn" class="submit-btn">
-      <span>📲 إرسال الطلب مباشرة للواتساب</span>
-    </button>
-  </form>
-</div>
-
-<script>
-  const WHATSAPP_NUMBER = "249117399010"; 
-
-  function changeQty(index, delta) {
-    const input = document.getElementById(`qty-${index}`);
-    const card = document.getElementById(`card-${index}`);
-    const optionsBox = document.getElementById(`options-${index}`);
-    const spicyInput = document.getElementById(`spicy-${index}`);
+  <!-- =====================================================================
+       4. المحتوى الرئيسي للمتجر (بانر القسم + الفلاتر + شبكة المنتجات)
+  ===================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
     
-    let currentVal = parseInt(input.value) || 0;
-    let newVal = Math.max(0, currentVal + delta);
-    input.value = newVal;
+    <!-- بطاقة تعريف القسم المختار (Category Spotlight Banner) -->
+    <div id="categoryBanner" class="mb-8 rounded-3xl p-6 sm:p-8 shadow-sm border transition-all">
+      <!-- يتم حقن محتوى القسم النشط تلقائياً هنا -->
+    </div>
 
-    if (newVal > 0) {
-      card.classList.add('active-item');
-      optionsBox.style.display = "block";
-      // افتراضياً إذا زادت الكمية نخلي الجديد عادي، لكن لو صفر نصفر السبايسي
-      if (parseInt(spicyInput.value) > newVal) {
-        spicyInput.value = newVal;
+    <!-- شريط الفلترة الفرعية (يظهر تلقائياً في قسم الديكور أو قسم شركاء طيف) -->
+    <div id="subFilterBar" class="hidden mb-6 flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
+      <div class="flex items-center gap-2 flex-wrap" id="subFilterButtons">
+        <!-- أزرار الفلترة الفرعية -->
+      </div>
+      <div id="resultsCounter" class="text-xs sm:text-sm font-semibold text-stone-500">
+        عرض جميع المنتجات
+      </div>
+    </div>
+
+    <!-- شبكة عرض المنتجات والباقات (Products Grid) -->
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- يتم توليد بطاقات المنتجات هنا ديناميكياً -->
+    </div>
+
+    <!-- رسالة في حال عدم وجود نتائج مطابقة للبحث -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-stone-200 mt-4">
+      <div class="w-16 h-16 rounded-2xl bg-stone-100 text-stone-400 flex items-center justify-center mx-auto mb-4">
+        <i class="ph ph-magnifying-glass text-3xl"></i>
+      </div>
+      <h3 class="font-display font-bold text-xl text-stone-800 mb-2">لم نجد نتائج مطابقة لبحثك</h3>
+      <p class="text-stone-500 text-sm mb-5">جرب البحث بكلمة أخرى أو استعرض جميع أقسام مجموعة طيف.</p>
+      <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-taif-dark text-taif-gold font-bold text-sm hover:opacity-90 transition">
+        عرض جميع المنتجات
+      </button>
+    </div>
+
+  </main>
+
+  <!-- =====================================================================
+       5. التذييل (Footer) مع زر لوحة الإدارة السريعة
+  ===================================================================== -->
+  <footer class="bg-taif-dark text-stone-300 border-t border-taif-gold/30 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-stone-800">
+        
+        <!-- العمود 1: عن المجموعة -->
+        <div>
+          <h3 class="font-display font-extrabold text-xl gold-gradient-text mb-3">مجموعة طيف</h3>
+          <p class="text-sm text-stone-400 leading-relaxed mb-4">
+            مساحة متكاملة تجمع بين أصالة المناسبات والتراث السوداني، ونكهات الضيافة، وإبداع الأطفال، وحلول التقنية، ومنتجات شركائنا الموثوقين.
+          </p>
+          <div class="flex items-center gap-2 text-xs text-taif-goldLight">
+            <i class="ph-fill ph-truck text-base text-taif-gold"></i>
+            <span>إدارة مبيعات وتوصيل متكاملة لكافة الأقسام والشركاء</span>
+          </div>
+        </div>
+
+        <!-- العمود 2: الأقسام الخمسة -->
+        <div>
+          <h4 class="font-display font-bold text-white text-base mb-3">أقسام المتجر</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#store-section" onclick="selectCategory('decor-heritage')" class="hover:text-taif-gold transition">1. طيف ديكور – نضال للعديل والزين</a></li>
+            <li><a href="#store-section" onclick="selectCategory('snacks')" class="hover:text-taif-gold transition">2. طيف اسناكس (والصفحة المستقلة)</a></li>
+            <li><a href="#store-section" onclick="selectCategory('kids')" class="hover:text-taif-gold transition">3. طيف أطفالنا المبدعين</a></li>
+            <li><a href="#store-section" onclick="selectCategory('tech')" class="hover:text-taif-gold transition">4. طيف تكنولوجي استور</a></li>
+            <li><a href="#store-section" onclick="selectCategory('partners')" class="hover:text-taif-gold transition">5. شركاء طيف (المتجر العام)</a></li>
+          </ul>
+        </div>
+
+        <!-- العمود 3: أرقام الحجز والتواصل المباشر -->
+        <div>
+          <h4 class="font-display font-bold text-white text-base mb-3">أرقام الاستفسار والحجز المباشر</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li class="flex items-center justify-between bg-taif-charcoal px-3.5 py-2 rounded-xl border border-taif-gold/40">
+              <span class="text-taif-goldLight font-semibold">الأسعار والطلبات (واتساب):</span>
+              <a href="https://wa.me/249914413674" target="_blank" class="font-bold text-taif-gold hover:underline" dir="ltr">0914413674</a>
+            </li>
+            <li class="flex items-center justify-between bg-taif-charcoal px-3.5 py-2 rounded-xl border border-stone-800">
+              <span class="text-stone-300">طيف ديكور (حجز القاعات):</span>
+              <a href="https://wa.me/249912430203" target="_blank" class="font-bold text-taif-gold hover:underline" dir="ltr">0912430203</a>
+            </li>
+            <li class="flex items-center justify-between bg-taif-charcoal px-3.5 py-2 rounded-xl border border-stone-800">
+              <span class="text-stone-300">نضال للعديل والزين (1):</span>
+              <a href="https://wa.me/249116388880" target="_blank" class="font-bold text-taif-gold hover:underline" dir="ltr">0116388880</a>
+            </li>
+            <li class="flex items-center justify-between bg-taif-charcoal px-3.5 py-2 rounded-xl border border-stone-800">
+              <span class="text-stone-300">نضال للعديل والزين (2):</span>
+              <a href="https://wa.me/249924909989" target="_blank" class="font-bold text-taif-gold hover:underline" dir="ltr">0924909989</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- حقوق النشر + زر لوحة الإدارة السريعة -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+        <p>© 2026 مجموعة طيف — جميع الحقوق محفوظة.</p>
+        <button
+          onclick="openAdminModal()"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-taif-gold border border-stone-800 transition-all"
+          title="إضافة أو تعديل المنتجات وتصدير البيانات"
+        >
+          <i class="ph ph-sliders-horizontal text-sm"></i>
+          <span>لوحة الإدارة السريعة وتعديل البيانات</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       6. قائمة الطلبات والاستفسار الموحدة (Unified Order & Inquiry Drawer)
+  ===================================================================== -->
+  <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+    
+    <!-- رأس القائمة -->
+    <div class="p-5 bg-taif-dark text-white flex items-center justify-between border-b border-taif-gold/30">
+      <div class="flex items-center gap-2.5">
+        <i class="ph-fill ph-list-checks text-2xl text-taif-gold"></i>
+        <div>
+          <h3 class="font-display font-bold text-lg">قائمة الطلبات والاستفسار</h3>
+          <p class="text-xs text-stone-400">اجمع طلباتك من جميع الأقسام والشركاء في رسالة واحدة</p>
+        </div>
+      </div>
+      <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+        <i class="ph ph-x text-lg"></i>
+      </button>
+    </div>
+
+    <!-- محتوى القائمة (العناصر المضافة بدون أسعار) -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3 bg-taif-cream">
+      <!-- يتم حقن عناصر القائمة هنا -->
+    </div>
+
+    <!-- نموذج بيانات العميل وإرسال القائمة عبر واتساب -->
+    <div id="cartCheckoutFooter" class="p-5 bg-white border-t border-stone-200 space-y-3">
+      <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-stone-700 bg-amber-50 border border-amber-200/80 px-3.5 py-2.5 rounded-xl">
+        <span class="flex items-center gap-1.5 text-amber-900">
+          <i class="ph-fill ph-whatsapp-logo text-emerald-600 text-base"></i>
+          <span>الأسعار والتأكيد عبر واتساب:</span>
+        </span>
+        <span id="cartWhatsAppDisplay" class="font-extrabold text-taif-dark" dir="ltr">0914413674</span>
+      </div>
+
+      <!-- حقول بيانات التوصيل والاستفسار -->
+      <div class="space-y-2.5">
+        <input
+          type="text"
+          id="customerName"
+          placeholder="الاسم الكامل *"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:border-taif-gold focus:outline-none"
+        />
+        <div class="grid grid-cols-2 gap-2">
+          <input
+            type="tel"
+            id="customerPhone"
+            placeholder="رقم الهاتف / واتساب *"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:border-taif-gold focus:outline-none"
+          />
+          <input
+            type="text"
+            id="customerAddress"
+            placeholder="المدينة / الحي *"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:border-taif-gold focus:outline-none"
+          />
+        </div>
+        <input
+          type="text"
+          id="customerNotes"
+          placeholder="ملاحظات إضافية أو استفسار خاص (اختياري)"
+          class="w-full px-3.5 py-2 rounded-xl border border-stone-200 text-xs focus:border-taif-gold focus:outline-none"
+        />
+      </div>
+
+      <button
+        onclick="checkoutViaWhatsApp()"
+        class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 transition active:scale-[0.99]"
+      >
+        <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+        <span>إرسال القائمة للاستفسار والطلب عبر واتساب</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       7. نافذة الانضمام إلى "شركاء طيف" (Partner Onboarding Modal)
+  ===================================================================== -->
+  <div id="partnerModal" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-stone-200">
+      <div class="p-6 bg-taif-dark text-white flex items-center justify-between border-b border-taif-gold/30">
+        <div class="flex items-center gap-2.5">
+          <i class="ph-fill ph-handshake text-2xl text-taif-gold"></i>
+          <h3 class="font-display font-bold text-lg">انضم إلى برنامج «شركاء طيف»</h3>
+        </div>
+        <button onclick="closePartnerInfoModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4 text-sm text-stone-700 leading-relaxed">
+        <p class="font-semibold text-stone-900">
+          اعرض منتجات متجرك في السوق العام لـ «مجموعة طيف» ودع فريقنا يتولى المبيعات وتوصيل الطلبات لعملائك!
+        </p>
+        <div class="bg-taif-cream p-4 rounded-2xl border border-stone-200 space-y-2.5">
+          <div class="flex items-start gap-2">
+            <i class="ph-fill ph-check-circle text-taif-goldDark text-lg shrink-0 mt-0.5"></i>
+            <span><strong>عرض احترافي:</strong> إدراج منتجاتك ببطاقة تحمل اسم متجرك المعتمد داخل متجر طيف.</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <i class="ph-fill ph-check-circle text-taif-goldDark text-lg shrink-0 mt-0.5"></i>
+            <span><strong>إدارة المبيعات والتوصيل:</strong> استقبال الطلبات وتأكيدها وتوصيلها للعملاء بواسطة طيف.</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <i class="ph-fill ph-check-circle text-taif-goldDark text-lg shrink-0 mt-0.5"></i>
+            <span><strong>تصفية حسابات واضحة:</strong> تقارير دورية شفافة بمبيعات كل متجر شريك.</span>
+          </div>
+        </div>
+        <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+          <button onclick="sendPartnerRequestWhatsApp()" class="flex-1 py-3 px-4 rounded-xl gold-gradient-bg text-taif-dark font-bold text-center flex items-center justify-center gap-2 hover:brightness-105 transition">
+            <i class="ph-fill ph-whatsapp-logo text-lg"></i>
+            <span>تواصل لتسجيل متجرك الآن</span>
+          </button>
+          <button onclick="closePartnerInfoModal()" class="py-3 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold transition">
+            إغلاق
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       8. لوحة الإدارة السريعة وتعديل البيانات (Quick Admin Modal)
+  ===================================================================== -->
+  <div id="adminModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-stone-300">
+      
+      <!-- رأس لوحة الإدارة -->
+      <div class="p-5 bg-taif-dark text-white flex items-center justify-between border-b border-taif-gold/40">
+        <div class="flex items-center gap-2.5">
+          <i class="ph-fill ph-sliders-horizontal text-2xl text-taif-gold"></i>
+          <div>
+            <h3 class="font-display font-bold text-lg">لوحة الإدارة السريعة (معمارية Data-Driven)</h3>
+            <p class="text-xs text-stone-400">أضف منتجات أو عدّل رابط طيف اسناكس وانسخ كود البيانات المحدث لحفظه في الملف</p>
+          </div>
+        </div>
+        <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center">
+          <i class="ph ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <!-- محتوى لوحة الإدارة -->
+      <div class="p-6 overflow-y-auto space-y-6 flex-1 bg-stone-50">
+        
+        <!-- 1. تعديل رابط صفحة طيف اسناكس المستقلة والإعدادات -->
+        <div class="bg-white p-4 rounded-2xl border border-stone-200 space-y-3">
+          <h4 class="font-display font-bold text-stone-900 flex items-center gap-2">
+            <i class="ph-fill ph-link text-taif-goldDark"></i>
+            <span>1. إعدادات الربط السريع</span>
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-stone-600 mb-1">رابط صفحة «طيف اسناكس» المستقلة (HTML أو رابط خارجي):</label>
+              <input type="text" id="adminSnacksUrlInput" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm text-left" dir="ltr" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-600 mb-1">رقم واتساب الأسعار والطلبات الموحد (بصيغة 249...):</label>
+              <input type="text" id="adminSalesWhatsappInput" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm text-left" dir="ltr" />
+            </div>
+          </div>
+          <button onclick="applyAdminSettings()" class="px-4 py-2 rounded-xl bg-taif-dark text-taif-gold text-xs font-bold hover:opacity-90">
+            تحديث الإعدادات فوراً
+          </button>
+        </div>
+
+        <!-- 2. إضافة منتج أو باقة جديدة (بدون حقول أسعار) -->
+        <div class="bg-white p-4 rounded-2xl border border-stone-200 space-y-3">
+          <h4 class="font-display font-bold text-stone-900 flex items-center gap-2">
+            <i class="ph-fill ph-plus-circle text-emerald-600"></i>
+            <span>2. إضافة منتج جديد أو متجر شريك</span>
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div>
+              <label class="block text-xs font-bold text-stone-600 mb-1">القسم:</label>
+              <select id="newProdCategory" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white">
+                <option value="decor-heritage">1. طيف ديكور – نضال للعديل والزين</option>
+                <option value="snacks">2. طيف اسناكس</option>
+                <option value="kids">3. طيف أطفالنا المبدعين</option>
+                <option value="tech">4. طيف تكنولوجي استور</option>
+                <option value="partners">5. شركاء طيف</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-600 mb-1">العلامة أو اسم المتجر الشريك:</label>
+              <input type="text" id="newProdBrand" placeholder="مثال: متجر لمسة إبداع" class="w-full px-3 py-2 rounded-xl border border-stone-300" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-600 mb-1">اسم المنتج / الباقة:</label>
+              <input type="text" id="newProdTitle" placeholder="مثال: بوكس ضيافة VIP" class="w-full px-3 py-2 rounded-xl border border-stone-300" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-600 mb-1">نوع الطلب:</label>
+              <select id="newProdOrderType" class="w-full px-3 py-2 rounded-xl border border-stone-300 bg-white">
+                <option value="cart">استفسار سعر + إضافة لقائمة الطلبات</option>
+                <option value="booking">حجز موعد مباشر (للديكور والتراث)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-stone-600 mb-1">شارة مميزة (اختياري):</label>
+              <input type="text" id="newProdBadge" placeholder="مثال: جديد / الأكثر طلباً / شريك معتمد" class="w-full px-3 py-2 rounded-xl border border-stone-300" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-stone-600 mb-1">وصف المنتج وفق القالب المعتمد:</label>
+              <input type="text" id="newProdDesc" placeholder="اكتب وصفاً مختصراً وواضحاً للمنتج..." class="w-full px-3 py-2 rounded-xl border border-stone-300" />
+            </div>
+          </div>
+          <button onclick="addNewProductFromAdmin()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+            + إضافة المنتج للمتجر الآن
+          </button>
+        </div>
+
+        <!-- 3. إدارة المنتجات الحالية (تغيير الحالة أو الحذف) -->
+        <div class="bg-white p-4 rounded-2xl border border-stone-200 space-y-3">
+          <h4 class="font-display font-bold text-stone-900">3. إدارة توفر المنتجات الحالية</h4>
+          <div id="adminProductsList" class="divide-y divide-stone-100 max-h-52 overflow-y-auto text-xs">
+            <!-- قائمة المنتجات للتبديل السريع -->
+          </div>
+        </div>
+
+        <!-- 4. تصدير كود البيانات المحدث -->
+        <div class="bg-taif-dark text-white p-4 rounded-2xl space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-taif-gold">كود مصفوفة البيانات المحدث (لنسخه ولصقه في أعلى الملف للحفظ الدائم):</span>
+            <button onclick="copyExportedData()" class="px-3 py-1.5 rounded-lg gold-gradient-bg text-taif-dark text-xs font-bold">
+              نسخ الكود المحدث
+            </button>
+          </div>
+          <textarea id="exportedDataTextarea" rows="4" readonly class="w-full bg-black/60 text-emerald-300 font-mono text-xs p-3 rounded-xl border border-stone-700 focus:outline-none" dir="ltr"></textarea>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       9. إشعار منبثق أنيق (Toast Notification - بديل alert)
+  ===================================================================== -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-taif-dark text-white px-4 py-3 rounded-2xl shadow-xl border border-taif-gold/50 flex items-center gap-2.5 text-sm font-semibold">
+      <i class="ph-fill ph-check-circle text-taif-gold text-xl"></i>
+      <span id="toastMessage">تمت العملية بنجاح</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       10. طبقة البيانات والمنطق البرمجي (Data-Driven Store Engine)
+       ملاحظة: لتعديل أي نص أو رقم أو منتج أو رابط، عدّل الكائنات في الأعلى فقط!
+  ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * [أولاً: الإعدادات العامة للمتجر - STORE_CONFIG]
+     * عدّل القيم هنا لتنعكس تلقائياً في كامل المتجر
+     * =========================================================================
+     */
+    const STORE_CONFIG = {
+      brandName: "مجموعة طيف",
+      // رابط صفحة طيف اسناكس المستقلة التي لديك (يمكنك وضع اسم الملف أو الرابط الكامل)
+      taifSnacksUrl: "taif-snacks.html",
+      // أرقام الواتساب المعتمدة (بصيغة دولية بدون +)
+      whatsappNumbers: {
+        pricingAndOrders: "249914413674",    // رقم الأسعار والطلبات الموحد: 0914413674
+        pricingDisplayLocal: "0914413674",   // صيغة العرض المحلية للرقم
+        taifDecor: "249912430203",           // طيف ديكور: 0912430203
+        nidalPrimary: "249116388880",        // نضال للعديل والزين: 0116388880
+        nidalSecondary: "249924909989"       // نضال للعديل والزين: 0924909989
       }
-      spicyInput.max = newVal;
-    } else {
-      card.classList.remove('active-item');
-      optionsBox.style.display = "none";
-      spicyInput.value = 0;
-    }
-    calculateTotal();
-  }
+    };
 
-  function validateSubQty(index) {
-    const qtyInput = document.getElementById(`qty-${index}`);
-    const spicyInput = document.getElementById(`spicy-${index}`);
-    let totalQty = parseInt(qtyInput.value) || 0;
-    let spicyQty = parseInt(spicyInput.value) || 0;
+    /**
+     * =========================================================================
+     * [ثانياً: تعريف الأقسام الخمسة المعتمدة ونصوصها - CATEGORIES_DATA]
+     * =========================================================================
+     */
+    const CATEGORIES_DATA = [
+      {
+        id: "all",
+        name: "جميع الأقسام",
+        shortName: "الكل",
+        icon: "ph-squares-four",
+        theme: "dark",
+        description: "مجموعة طيف — مساحة متكاملة تجمع بين أصالة المناسبات والتراث السوداني، ونكهات الضيافة، وإبداع الأطفال، وحلول التقنية، ومنتجات شركائنا الموثوقين تحت إدارة واحدة تهتم بأدق التفاصيل وتوصيل الطلبات."
+      },
+      {
+        id: "decor-heritage",
+        name: "1. طيف ديكور – نضال للعديل والزين",
+        shortName: "طيف ديكور والعديل والزين",
+        icon: "ph-crown",
+        theme: "heritage",
+        description: "نرافق مناسباتكم وأفراحكم من «البدايات السعيدة و النهايات الخالدة» و«حلم البدايات و ذكرى النهايات»، بتجهيز القاعات والكوش وتقديم مستلزمات التراث السوداني الأصيل بالتعاون بين طيف ديكور ونضال للعديل والزين.",
+        subContacts: [
+          { label: "طيف ديكور (حجز القاعات والكوش)", phone: "0912430203", wa: "249912430203" },
+          { label: "نضال للعديل والزين (الجرتق والتراث)", phone: "0116388880", wa: "249116388880" },
+          { label: "نضال للعديل والزين (خط إضافي)", phone: "0924909989", wa: "249924909989" },
+          { label: "استفسار الأسعار والطلبات", phone: "0914413674", wa: "249914413674" }
+        ]
+      },
+      {
+        id: "snacks",
+        name: "2. طيف اسناكس",
+        shortName: "طيف اسناكس",
+        icon: "ph-cookie",
+        theme: "snacks",
+        description: "ضيافة سريعة وسناكس مختارة بعناية للمناسبات، التجمعات العائلية، جلسات العمل، واليوميات — جاهزة للطلب والتوصيل المباشر.",
+        hasExternalPage: true
+      },
+      {
+        id: "kids",
+        name: "3. طيف أطفالنا المبدعين",
+        shortName: "أطفالنا المبدعين",
+        icon: "ph-palette",
+        theme: "kids",
+        description: "أدوات وأنشطة وألعاب تفتح آفاق الخيال والتعلّم والابتكار لدى الأطفال بأسلوب ممتع وآمن، مع إمكانية الطلب السريع وتوصيل الهدايا والمستلزمات."
+      },
+      {
+        id: "tech",
+        name: "4. طيف تكنولوجي استور",
+        shortName: "تكنولوجي استور",
+        icon: "ph-device-mobile-camera",
+        theme: "tech",
+        description: "منتجات وإكسسوارات وحلول تقنية عملية تخدم احتياجاتك اليومية في الهاتف، العمل، والتنقل، مع إمكانية الطلب المباشر والتوصيل عبر طيف."
+      },
+      {
+        id: "partners",
+        name: "5. شركاء طيف",
+        shortName: "شركاء طيف",
+        icon: "ph-handshake",
+        theme: "partners",
+        description: "سوق عام يجمع منتجات متاجر شريكة مختارة في مكان واحد؛ تعرض المتاجر الشريكة منتجاتها عبر منصة طيف، بينما تتولى طيف إدارة المبيعات وتنسيق توصيل الطلبات للعملاء بكل سلاسة."
+      }
+    ];
 
-    if (spicyQty < 0) spicyInput.value = 0;
-    if (spicyQty > totalQty) {
-      alert("عدد القطع الحارة (السبايسي) لا يمكن أن يتجاوز إجمالي الكمية المطلوبة لهذا الصنف.");
-      spicyInput.value = totalQty;
-    }
-  }
+    /**
+     * =========================================================================
+     * [ثالثاً: مصفوفة المنتجات والباقات - PRODUCTS_DATA (بدون أي أسعار رقمية)]
+     * الحقول المعتمدة:
+     * id, category, subGroup, brandOrPartner, title, description,
+     * orderType ('cart' | 'booking'), bookingWhatsapp, status ('available' | 'out_of_stock'), badge, icon
+     * =========================================================================
+     */
+    let PRODUCTS_DATA = [
+      // --- القسم 1: طيف ديكور – نضال للعديل والزين ---
+      {
+        id: "TD-01",
+        category: "decor-heritage",
+        subGroup: "طيف ديكور",
+        brandOrPartner: "طيف ديكور (TAIF DECOR)",
+        title: "باقة الكوشة الملكية والستائر المضيئة",
+        description: "تصميم وتنفيذ كوش أفراح وملكات عصرية وكلاسيكية مع ستائر فاخرة وإضاءة متدلية وتنسيق ورود تحت شعار «البدايات السعيدة والنهايات الخالدة».",
+        orderType: "booking",
+        bookingWhatsapp: "249912430203",
+        status: "available",
+        badge: "حجز مواعيد",
+        icon: "ph-sparkle"
+      },
+      {
+        id: "TD-02",
+        category: "decor-heritage",
+        subGroup: "طيف ديكور",
+        brandOrPartner: "طيف ديكور (TAIF DECOR)",
+        title: "تنسيق مداخل القاعات والممرات والشموع",
+        description: "تجهيز مداخل المناسبات بالسجاد الفاخر، الكراسي الكلاسيكية، وتنسيقات الشموع والإضاءات الأرضية لتكتمل ذكرى النهايات.",
+        orderType: "booking",
+        bookingWhatsapp: "249912430203",
+        status: "available",
+        badge: "طيف ديكور",
+        icon: "ph-lamp"
+      },
+      {
+        id: "ND-01",
+        category: "decor-heritage",
+        subGroup: "نضال للعديل والزين",
+        brandOrPartner: "نضال للعديل والزين (بالتعاون مع طيف ديكور)",
+        title: "طقم الجرتق وسرقة الحنة التراثي المتكامل",
+        description: "مستلزمات العروسين وطقوس سرقة الحنة والفال والجرتق بأطقم صواني وعلب عطور وبخور مزخرفة بالألوان التراثية والملكية.",
+        orderType: "booking",
+        bookingWhatsapp: "249116388880",
+        status: "available",
+        badge: "تراث أصيل",
+        icon: "ph-crown"
+      },
+      {
+        id: "ND-02",
+        category: "decor-heritage",
+        subGroup: "نضال للعديل والزين",
+        brandOrPartner: "نضال للعديل والزين (بالتعاون مع طيف ديكور)",
+        title: "طقم قعدة الجبنة والمباخر الخشبية المزخرفة",
+        description: "طاولات وكراسي خشبية حمراء منقوشة بالتراث السوداني الأصيل مع مباخر وصناديق مزخرفة لإحياء جلسات الجبنة والضيافة التراثية.",
+        orderType: "booking",
+        bookingWhatsapp: "249924909989",
+        status: "available",
+        badge: "قعدة جبنة",
+        icon: "ph-coffee"
+      },
 
-  function copyText(text, btn) {
-    navigator.clipboard.writeText(text).then(() => {
-      const originalText = btn.innerText;
-      btn.innerText = "تم النسخ ✓";
-      btn.style.background = "#16a34a";
-      setTimeout(() => {
-        btn.innerText = originalText;
-        btn.style.background = "#dc2626";
-      }, 2000);
+      // --- القسم 2: طيف اسناكس ---
+      {
+        id: "SN-01",
+        category: "snacks",
+        subGroup: "طيف اسناكس",
+        brandOrPartner: "طيف اسناكس",
+        title: "بوكس ضيافة المناسبات والتجمعات العائلية",
+        description: "تشكيلة مختارة بعناية من المقرمشات، المكسرات المحمصة، والتسالي المتنوعة مناسبة للمناسبات والتجمعات، تُجهّز وتُسلّم طازجة عبر توصيل طيف.",
+        orderType: "cart",
+        status: "available",
+        badge: "الأكثر طلباً",
+        icon: "ph-package"
+      },
+      {
+        id: "SN-02",
+        category: "snacks",
+        subGroup: "طيف اسناكس",
+        brandOrPartner: "طيف اسناكس",
+        title: "بوكس سناكس المكتب وجلسات العمل",
+        description: "توليفة خفيفة وسريعة من السناكس المالحة والحلوة تناسب اجتماعات العمل واليوميات، مغلفة بعناية وجاهزة للتوصيل الفوري.",
+        orderType: "cart",
+        status: "available",
+        badge: "توصيل سريع",
+        icon: "ph-cookie"
+      },
+
+      // --- القسم 3: طيف أطفالنا المبدعين ---
+      {
+        id: "KD-01",
+        category: "kids",
+        subGroup: "أطفالنا المبدعين",
+        brandOrPartner: "طيف أطفالنا المبدعين",
+        title: "حقيبة الفنان الصغير للرسم والتلوين المتكاملة",
+        description: "طقم أدوات رسم وتلوين متكامل مصمم لتنمية الإبداع الفني والمهارات الحركية للأطفال بأسلوب ممتع، مثالي كهدية مميزة.",
+        orderType: "cart",
+        status: "available",
+        badge: "تنمية المواهب",
+        icon: "ph-paint-brush"
+      },
+      {
+        id: "KD-02",
+        category: "kids",
+        subGroup: "أطفالنا المبدعين",
+        brandOrPartner: "طيف أطفالنا المبدعين",
+        title: "مكعبات البناء والتركيب الذكية لتنمية الذكاء",
+        description: "ألعاب تركيب تعليمية وتفاعلية آمنة تفتح آفاق الخيال والتفكير الهندسي لدى الأطفال بأسلوب ممتع وتفاعلي.",
+        orderType: "cart",
+        status: "available",
+        badge: "تعليمي وآمن",
+        icon: "ph-puzzle-piece"
+      },
+
+      // --- القسم 4: طيف تكنولوجي استور ---
+      {
+        id: "TC-01",
+        category: "tech",
+        subGroup: "تكنولوجي استور",
+        brandOrPartner: "طيف تكنولوجي استور",
+        title: "باقة الطاقة والشحن السريع المتنقل (باور بانك + كيبل)",
+        description: "حل عملي للشحن السريع والآمن أثناء التنقل وانقطاع التيار، متوافق مع مختلف الهواتف الذكية مع ضمان الجودة وتوصيل طيف.",
+        orderType: "cart",
+        status: "available",
+        badge: "عملي ومضمون",
+        icon: "ph-battery-charging"
+      },
+      {
+        id: "TC-02",
+        category: "tech",
+        subGroup: "تكنولوجي استور",
+        brandOrPartner: "طيف تكنولوجي استور",
+        title: "سماعة لاسلكية عازلة للضوضاء للمكالمات والعمل",
+        description: "صوت نقي وبطارية تدوم طويلاً بتصميم مريح يناسب الدراسة، الاجتماعات عن بُعد، والاستخدام اليومي المكثف.",
+        orderType: "cart",
+        status: "available",
+        badge: "جديد التقنية",
+        icon: "ph-headphones"
+      },
+
+      // --- القسم 5: شركاء طيف (متاجر شريكة بإدارة وتوصيل طيف) ---
+      {
+        id: "PR-01",
+        category: "partners",
+        subGroup: "متجر رحيق العطور",
+        brandOrPartner: "متجر رحيق العطور",
+        title: "مجموعة عطور وبخور شرقية فاخرة للهدايا",
+        description: "مقدّم من متجر رحيق العطور ضمن شركاء طيف — تشكيلة عطرية ثابتة بتغليف أنيق، وتُدار عملية البيع والتوصيل بالكامل بواسطة فريق طيف.",
+        orderType: "cart",
+        status: "available",
+        badge: "شريك معتمد",
+        icon: "ph-sparkle"
+      },
+      {
+        id: "PR-02",
+        category: "partners",
+        subGroup: "لمسة منزلية للديكور",
+        brandOrPartner: "لمسة منزلية للديكور",
+        title: "طقم مباخر وتحف ضيافة عصرية للمجالس",
+        description: "مقدّم من متجر لمسة منزلية ضمن شركاء طيف — قطع ديكور أنيقة تضفي لمسة جمالية على مجلسك، مع توصيل وإدارة طلبات طيف.",
+        orderType: "cart",
+        status: "available",
+        badge: "شريك معتمد",
+        icon: "ph-house-line"
+      },
+      {
+        id: "PR-03",
+        category: "partners",
+        subGroup: "متجر أناقة للجلديات",
+        brandOrPartner: "متجر أناقة للجلديات",
+        title: "محفظة وحقيبة يدوية جلدية فاخرة",
+        description: "مقدّم من متجر أناقة للجلديات ضمن شركاء طيف — خامات متينة وتفصيل يدوي راقٍ، متاح للطلب المباشر عبر قائمة طلبات طيف.",
+        orderType: "cart",
+        status: "available",
+        badge: "شريك معتمد",
+        icon: "ph-briefcase"
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * [رابعاً: حالة التطبيق وقائمة الطلبات - App State]
+     * =========================================================================
+     */
+    let activeCategory = "all";
+    let activeSubFilter = "all";
+    let searchQuery = "";
+    let cart = []; // مصفوفة قائمة الطلبات: [{ productId, qty }]
+
+    /**
+     * =========================================================================
+     * [خامساً: دوال العرض والتفاعل - Rendering & UI Logic]
+     * =========================================================================
+     */
+
+    // تهيئة المتجر عند تحميل الصفحة
+    window.addEventListener("DOMContentLoaded", () => {
+      syncExternalLinks();
+      renderCategoryTabs();
+      renderCategoryBanner();
+      renderProducts();
+      updateCartUI();
     });
-  }
 
-  function handleFulfillmentChange() {
-    let fulfillment = document.getElementById('fulfillmentType').value;
-    let addressContainer = document.getElementById('addressContainer');
-    let addressInput = document.getElementById('address');
-    let cashOption = document.getElementById('cashOption');
-    let paymentMethod = document.getElementById('paymentMethod');
-    
-    if (fulfillment === "استلام من المحل") {
-      addressContainer.style.display = "none";
-      addressInput.required = false;
-      addressInput.value = "استلام مباشر من المحل";
-      cashOption.style.display = "block"; 
-    } else {
-      addressContainer.style.display = "block";
-      addressInput.required = true;
-      addressInput.value = "";
-      cashOption.style.display = "none";
-      if (paymentMethod.value === "كاش استلام") {
-        paymentMethod.value = "بنكك";
+    // تحديث روابط صفحة طيف اسناكس المستقلة من كائن الإعدادات
+    function syncExternalLinks() {
+      const headerLink = document.getElementById("headerSnacksLink");
+      if (headerLink) {
+        headerLink.href = STORE_CONFIG.taifSnacksUrl;
       }
     }
-    togglePaymentDetails();
-  }
 
-  function calculateTotal() {
-    let subtotal = 0;
-    for (let i = 0; i <= 6; i++) {
-      let input = document.getElementById(`qty-${i}`);
-      let qty = parseInt(input.value) || 0;
-      let price = parseInt(input.getAttribute('data-price'));
-      subtotal += qty * price;
+    // رسم أزرار الأقسام الخمسة في شريط التنقل
+    function renderCategoryTabs() {
+      const container = document.getElementById("categoryTabsContainer");
+      container.innerHTML = CATEGORIES_DATA.map(cat => {
+        const isActive = activeCategory === cat.id;
+        const activeClasses = isActive
+          ? "bg-taif-dark text-taif-gold border-taif-gold shadow-sm font-bold"
+          : "bg-stone-100 hover:bg-stone-200/80 text-stone-700 border-transparent font-medium";
+
+        return `
+          <button
+            onclick="selectCategory('${cat.id}')"
+            class="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl border text-xs sm:text-sm transition-all ${activeClasses}"
+          >
+            <i class="ph-fill ${cat.icon} text-base ${isActive ? 'text-taif-gold' : 'text-stone-500'}"></i>
+            <span>${cat.name}</span>
+          </button>
+        `;
+      }).join("");
     }
 
-    let fulfillment = document.getElementById('fulfillmentType').value;
-    let deliveryFee = (fulfillment === "توصيل") ? 4000 : 0;
-
-    document.getElementById('deliveryDisplay').innerText = deliveryFee.toLocaleString() + " ج.س";
-    document.getElementById('subtotalDisplay').innerText = subtotal.toLocaleString() + " ج.س";
-    document.getElementById('totalDisplay').innerText = (subtotal + deliveryFee).toLocaleString() + " ج.س";
-  }
-
-  function togglePaymentDetails() {
-    let paymentMethod = document.getElementById('paymentMethod').value;
-    let walletNotice = document.getElementById('walletNotice');
-    let bankNotice = document.getElementById('bankNotice');
-    
-    walletNotice.style.display = "none";
-    bankNotice.style.display = "none";
-
-    if (paymentMethod === "محفظة صاح") {
-      walletNotice.style.display = "block";
-    } else if (paymentMethod === "بنكك") {
-      bankNotice.style.display = "block";
+    // تغيير القسم النشط
+    function selectCategory(categoryId) {
+      activeCategory = categoryId;
+      activeSubFilter = "all";
+      renderCategoryTabs();
+      renderCategoryBanner();
+      renderSubFilters();
+      renderProducts();
     }
-  }
 
-  function generateOrderSerial() {
-    const now = new Date();
-    const timePart = String(now.getHours()).padStart(2, '0') + String(now.getMinutes()).padStart(2, '0');
-    const randomPart = Math.floor(100 + Math.random() * 900);
-    return `TS-${timePart}-${randomPart}`;
-  }
+    // رسم بانر القسم النشط بالنصوص المعتمدة وروابط التواصل
+    function renderCategoryBanner() {
+      const banner = document.getElementById("categoryBanner");
+      const cat = CATEGORIES_DATA.find(c => c.id === activeCategory) || CATEGORIES_DATA[0];
 
-  window.onload = function() {
-    handleFulfillmentChange();
-    calculateTotal();
-  };
+      // تخصيص مظهر البانر حسب هوية القسم
+      let bannerStyle = "bg-white border-stone-200 text-stone-800";
+      let iconBg = "bg-taif-dark text-taif-gold";
 
-  document.getElementById('orderForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    let items = [];
-    let detailsList = [];
-    let subtotal = 0;
+      if (cat.id === "decor-heritage") {
+        bannerStyle = "bg-gradient-to-l from-taif-heritageLight via-white to-amber-50/60 border-red-200 text-stone-900";
+        iconBg = "bg-taif-heritage text-taif-goldLight";
+      } else if (cat.id === "snacks") {
+        bannerStyle = "bg-gradient-to-l from-amber-50 via-white to-orange-50/40 border-amber-200 text-stone-900";
+        iconBg = "bg-amber-600 text-white";
+      } else if (cat.id === "kids") {
+        bannerStyle = "bg-gradient-to-l from-sky-50 via-white to-indigo-50/40 border-sky-200 text-stone-900";
+        iconBg = "bg-sky-600 text-white";
+      } else if (cat.id === "tech") {
+        bannerStyle = "bg-gradient-to-l from-slate-100 via-white to-zinc-100 border-slate-300 text-stone-900";
+        iconBg = "bg-slate-900 text-taif-gold";
+      } else if (cat.id === "partners") {
+        bannerStyle = "bg-gradient-to-l from-emerald-50/70 via-white to-amber-50/50 border-emerald-200 text-stone-900";
+        iconBg = "bg-emerald-700 text-white";
+      }
 
-    for (let i = 0; i <= 6; i++) {
-      let input = document.getElementById(`qty-${i}`);
-      let qty = parseInt(input.value) || 0;
-      if (qty > 0) {
-        let name = input.getAttribute('data-name');
-        let price = parseInt(input.getAttribute('data-price'));
-        let spicyQty = parseInt(document.getElementById(`spicy-${i}`).value) || 0;
-        let normalQty = qty - spicyQty;
+      banner.className = `mb-8 rounded-3xl p-6 sm:p-8 shadow-sm border transition-all ${bannerStyle}`;
 
-        let spicyTextInfo = "";
-        if (spicyQty > 0 && normalQty > 0) {
-          spicyTextInfo = ` (${normalQty} عادي، ${spicyQty} سبايسي 🔥)`;
-        } else if (spicyQty > 0) {
-          spicyTextInfo = ` (الكل سبايسي 🔥)`;
+      // أزرار إضافية خاصة بالقسم (مثل أرقام الحجز للديكور أو رابط صفحة طيف اسناكس المستقلة)
+      let extraActionsHtml = "";
+
+      if (cat.subContacts) {
+        extraActionsHtml = `
+          <div class="mt-5 pt-4 border-t border-red-200/70 flex flex-wrap items-center gap-2.5">
+            <span class="text-xs font-bold text-taif-heritage ml-1">حجز مباشر عبر واتساب:</span>
+            ${cat.subContacts.map(c => `
+              <a href="https://wa.me/${c.wa}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 text-stone-800 border border-stone-200 hover:border-emerald-300 text-xs font-bold shadow-2xs transition">
+                <i class="ph-fill ph-whatsapp-logo text-emerald-600 text-base"></i>
+                <span>${c.label}:</span>
+                <span dir="ltr" class="text-taif-heritage">${c.phone}</span>
+              </a>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      if (cat.hasExternalPage) {
+        extraActionsHtml = `
+          <div class="mt-5 pt-4 border-t border-amber-200/80 flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs sm:text-sm text-amber-900 font-semibold">
+              هل تبحث عن القائمة الكاملة والعروض اليومية لـ طيف اسناكس؟
+            </p>
+            <a href="${STORE_CONFIG.taifSnacksUrl}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+              <i class="ph-fill ph-arrow-square-out text-lg"></i>
+              <span>الانتقال إلى صفحة طيف اسناكس المستقلة</span>
+            </a>
+          </div>
+        `;
+      }
+
+      if (cat.id === "partners") {
+        extraActionsHtml = `
+          <div class="mt-5 pt-4 border-t border-emerald-200/80 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-xs sm:text-sm text-emerald-900 font-semibold">
+              <i class="ph-fill ph-shield-check text-emerald-600 text-lg"></i>
+              <span>جميع منتجات شركاء طيف مشمولة بإدارة المبيعات والتوصيل الموحد من طيف.</span>
+            </div>
+            <button onclick="openPartnerInfoModal()"
+               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-taif-dark text-taif-gold font-bold text-xs hover:opacity-90 transition">
+              <i class="ph-fill ph-plus-circle"></i>
+              <span>لديك متجر؟ انضم كشريك</span>
+            </button>
+          </div>
+        `;
+      }
+
+      banner.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl ${iconBg} flex items-center justify-center shrink-0 shadow-sm">
+            <i class="ph-fill ${cat.icon} text-2xl"></i>
+          </div>
+          <div class="flex-1">
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl mb-2">${cat.name}</h2>
+            <p class="text-stone-600 text-sm sm:text-base leading-relaxed">${cat.description}</p>
+            ${extraActionsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // رسم شريط الفلترة الفرعية (في قسم الديكور والعديل أو قسم شركاء طيف)
+    function renderSubFilters() {
+      const bar = document.getElementById("subFilterBar");
+      const btnContainer = document.getElementById("subFilterButtons");
+
+      if (activeCategory === "decor-heritage" || activeCategory === "partners") {
+        bar.classList.remove("hidden");
+        const categoryItems = PRODUCTS_DATA.filter(p => p.category === activeCategory);
+        const subGroups = ["all", ...new Set(categoryItems.map(p => p.subGroup).filter(Boolean))];
+
+        const labelPrefix = activeCategory === "partners" ? "المتجر الشريك:" : "التصنيف:";
+
+        btnContainer.innerHTML = `
+          <span class="text-xs font-bold text-stone-500 ml-1">${labelPrefix}</span>
+          ${subGroups.map(sg => {
+            const isSelected = activeSubFilter === sg;
+            const title = sg === "all" ? "عرض الكل" : sg;
+            return `
+              <button
+                onclick="setSubFilter('${sg}')"
+                class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                  isSelected
+                    ? "bg-taif-dark text-taif-gold"
+                    : "bg-stone-100 hover:bg-stone-200 text-stone-700"
+                }"
+              >
+                ${title}
+              </button>
+            `;
+          }).join("")}
+        `;
+      } else {
+        bar.classList.add("hidden");
+      }
+    }
+
+    function setSubFilter(subGroup) {
+      activeSubFilter = subGroup;
+      renderSubFilters();
+      renderProducts();
+    }
+
+    // البحث الفوري
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      // مزامنة حقلي البحث (الموبايل وسطح المكتب)
+      const dInput = document.getElementById("desktopSearchInput");
+      const mInput = document.getElementById("mobileSearchInput");
+      if (dInput && dInput.value !== val) dInput.value = val;
+      if (mInput && mInput.value !== val) mInput.value = val;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = "all";
+      activeSubFilter = "all";
+      handleSearch("");
+      renderCategoryTabs();
+      renderCategoryBanner();
+      renderSubFilters();
+      renderProducts();
+    }
+
+    // عرض بطاقات المنتجات والباقات
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const emptyState = document.getElementById("emptyState");
+      const counter = document.getElementById("resultsCounter");
+
+      const filtered = PRODUCTS_DATA.filter(item => {
+        const matchesCat = activeCategory === "all" || item.category === activeCategory;
+        const matchesSub = activeSubFilter === "all" || item.subGroup === activeSubFilter;
+        const matchesSearch =
+          !searchQuery ||
+          item.title.toLowerCase().includes(searchQuery) ||
+          item.description.toLowerCase().includes(searchQuery) ||
+          item.brandOrPartner.toLowerCase().includes(searchQuery);
+
+        return matchesCat && matchesSub && matchesSearch;
+      });
+
+      if (counter) {
+        counter.textContent = `عدد العناصر المعروضة: ${filtered.length}`;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = filtered.map(product => {
+        const isOutOfStock = product.status === "out_of_stock";
+        const isPartner = product.category === "partners";
+        const isBooking = product.orderType === "booking";
+        const catInfo = CATEGORIES_DATA.find(c => c.id === product.category);
+        const categoryTitle = catInfo ? catInfo.shortName : product.category;
+
+        // تحديد لون البطاقة العلوي حسب القسم
+        let topAccent = "from-taif-dark to-taif-charcoal";
+        if (product.category === "decor-heritage") topAccent = "from-taif-heritage to-red-950";
+        if (product.category === "snacks") topAccent = "from-amber-600 to-amber-800";
+        if (product.category === "kids") topAccent = "from-sky-600 to-indigo-800";
+        if (product.category === "tech") topAccent = "from-slate-800 to-zinc-950";
+        if (product.category === "partners") topAccent = "from-emerald-700 to-teal-900";
+
+        // شارة اسم المتجر الشريك أو العلامة الفرعية
+        const brandBadgeHtml = isPartner
+          ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold mb-2.5">
+               <i class="ph-fill ph-storefront text-emerald-600"></i>
+               <span>متجر شريك: ${product.brandOrPartner} • توصيل طيف</span>
+             </div>`
+          : `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 text-[11px] font-bold mb-2.5">
+               <i class="ph-fill ph-seal-check text-taif-goldDark"></i>
+               <span>${product.brandOrPartner}</span>
+             </div>`;
+
+        // رسالة الاستفسار الجاهزة الموجهة إلى 0914413674
+        const inquiryMsgLines = [
+          `مرحباً مجموعة طيف، أرغب بالاستفسار عن السعر والتوفر للمنتج التالي:`,
+          `• *المنتج:* ${product.title} (${product.id})`,
+          `• *القسم:* ${categoryTitle}`,
+          isPartner ? `• *المتجر الشريك:* ${product.brandOrPartner}` : `• *العلامة:* ${product.brandOrPartner}`
+        ];
+        const priceInquiryWaUrl = `https://wa.me/${STORE_CONFIG.whatsappNumbers.pricingAndOrders}?text=${encodeURIComponent(inquiryMsgLines.join("\n"))}`;
+
+        // أزرار الإجراء على البطاقة (بدون أي أسعار رقمية)
+        let actionButtonsHtml = "";
+        if (isOutOfStock) {
+          actionButtonsHtml = `
+            <button disabled class="w-full py-3 rounded-xl bg-stone-200 text-stone-500 font-bold text-sm cursor-not-allowed">
+              نفدت الكمية حالياً
+            </button>
+          `;
+        } else if (isBooking) {
+          const bookingNum = product.bookingWhatsapp || STORE_CONFIG.whatsappNumbers.taifDecor;
+          const bookingText = encodeURIComponent(`مرحباً مجموعة طيف، أرغب بالاستفسار والحجز لـ: ${product.title} (${product.brandOrPartner})`);
+          actionButtonsHtml = `
+            <div class="grid grid-cols-1 gap-2">
+              <a href="${priceInquiryWaUrl}" target="_blank" rel="noopener noreferrer"
+                 class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition active:scale-[0.98]">
+                <i class="ph-fill ph-whatsapp-logo text-lg"></i>
+                <span>استفسر عن السعر (واتساب)</span>
+              </a>
+              <div class="grid grid-cols-2 gap-2">
+                <a href="https://wa.me/${bookingNum}?text=${bookingText}" target="_blank" rel="noopener noreferrer"
+                   class="py-2.5 px-3 rounded-xl bg-taif-heritage hover:bg-red-900 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                  <i class="ph-fill ph-calendar-check text-base text-taif-goldLight"></i>
+                  <span>حجز موعد</span>
+                </a>
+                <button onclick="addToCart('${product.id}')"
+                   class="py-2.5 px-3 rounded-xl bg-taif-dark hover:bg-taif-charcoal text-taif-gold font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                  <i class="ph-fill ph-plus-circle text-base"></i>
+                  <span>أضف لقائمة الطلبات</span>
+                </button>
+              </div>
+            </div>
+          `;
         } else {
-          spicyTextInfo = ` (عادي)`;
+          actionButtonsHtml = `
+            <div class="grid grid-cols-1 gap-2">
+              <a href="${priceInquiryWaUrl}" target="_blank" rel="noopener noreferrer"
+                 class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition active:scale-[0.98]">
+                <i class="ph-fill ph-whatsapp-logo text-lg"></i>
+                <span>استفسر عن السعر (واتساب)</span>
+              </a>
+              <button onclick="addToCart('${product.id}')"
+                 class="w-full py-2.5 px-4 rounded-xl bg-taif-dark hover:bg-taif-charcoal text-taif-gold font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs transition active:scale-[0.98]">
+                <i class="ph-fill ph-list-plus text-lg"></i>
+                <span>أضف لقائمة الطلبات</span>
+              </button>
+            </div>
+          `;
         }
 
-        items.push({ name, qty, price, total: qty * price });
-        detailsList.push(`▪ ${name} (×${qty})${spicyTextInfo} = ${(qty * price).toLocaleString()} ج.س`);
-        subtotal += qty * price;
+        return `
+          <article class="bg-white rounded-3xl border border-stone-200/90 shadow-xs hover:shadow-md transition-all flex flex-col overflow-hidden group ${isOutOfStock ? 'opacity-75' : ''}">
+            
+            <!-- رأس البطاقة البصري -->
+            <div class="relative h-32 bg-gradient-to-br ${topAccent} p-5 flex items-center justify-between text-white overflow-hidden">
+              <div class="absolute -left-6 -bottom-6 w-28 h-28 rounded-full bg-white/5 pointer-events-none"></div>
+              <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-xs border border-white/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <i class="ph-fill ${product.icon || 'ph-package'} text-3xl text-taif-goldLight"></i>
+              </div>
+              <div class="text-left">
+                ${product.badge ? `<span class="inline-block px-3 py-1 rounded-full bg-taif-gold text-taif-dark text-[11px] font-extrabold shadow-xs">${product.badge}</span>` : ''}
+                <p class="text-[11px] text-white/70 mt-1.5 font-mono">${product.id}</p>
+              </div>
+            </div>
+
+            <!-- تفاصيل المنتج -->
+            <div class="p-5 flex-1 flex flex-col">
+              <div>
+                ${brandBadgeHtml}
+                <h3 class="font-display font-bold text-lg text-stone-900 leading-snug mb-2 group-hover:text-taif-goldDark transition-colors">
+                  ${product.title}
+                </h3>
+                <p class="text-stone-600 text-xs sm:text-sm leading-relaxed mb-4">
+                  ${product.description}
+                </p>
+              </div>
+
+              <!-- شارة السعر والطلب عبر واتساب + أزرار التفاعل -->
+              <div class="mt-auto pt-4 border-t border-stone-100 space-y-3">
+                <div class="flex items-center justify-between bg-amber-50/90 border border-amber-200/70 px-3 py-2 rounded-xl">
+                  <span class="text-xs font-bold text-amber-950 flex items-center gap-1.5">
+                    <i class="ph-fill ph-tag text-taif-goldDark text-base"></i>
+                    <span>السعر والطلب عبر واتساب</span>
+                  </span>
+                  <span class="text-[11px] font-extrabold text-emerald-700" dir="ltr">${STORE_CONFIG.whatsappNumbers.pricingDisplayLocal}</span>
+                </div>
+                ${actionButtonsHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /**
+     * =========================================================================
+     * [سادساً: منطق قائمة الطلبات والاستفسار الموحدة - Order List Logic]
+     * =========================================================================
+     */
+    function toggleCart(open) {
+      const drawer = document.getElementById("cartDrawer");
+      const overlay = document.getElementById("cartOverlay");
+      if (open) {
+        overlay.classList.remove("hidden");
+        drawer.classList.remove("-translate-x-full");
+      } else {
+        overlay.classList.add("hidden");
+        drawer.classList.add("-translate-x-full");
       }
     }
 
-    if (items.length === 0) {
-      alert("الرجاء اختيار صنف واحد على الأقل من القائمة.");
-      return;
+    function addToCart(productId) {
+      const existing = cart.find(item => item.productId === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ productId, qty: 1 });
+      }
+      updateCartUI();
+      showToast("تمت إضافة المنتج إلى قائمة الطلبات والاستفسار");
     }
 
-    let paymentMethod = document.getElementById('paymentMethod').value;
-    let transactionSerial = "";
-
-    if (paymentMethod === "بنكك") {
-      transactionSerial = document.getElementById('bankSerialInput').value.trim();
-      let fileInput = document.getElementById('bankFile');
-      if (!/^\d{11}$/.test(transactionSerial)) {
-        alert("الرجاء إدخال رقم عملية الإشعار لحساب بنكك كاملاً ومكوناً من 11 رقماً بالضبط.");
-        return;
+    function changeCartQty(productId, delta) {
+      const index = cart.findIndex(item => item.productId === productId);
+      if (index === -1) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
       }
-      if (fileInput.files.length === 0) {
-        alert("الرجاء إرفاق صورة الإشعار أو ملف الـ PDF الخاص بالتحويل.");
-        return;
-      }
-    } else if (paymentMethod === "محفظة صاح") {
-      transactionSerial = document.getElementById('walletSerialInput').value.trim();
-      let fileInput = document.getElementById('walletFile');
-      if (!/^\d{11}$/.test(transactionSerial)) {
-        alert("الرجاء إدخال رقم عملية الإشعار لمحفظة صاح كاملاً ومكوناً من 11 رقماً بالضبط.");
-        return;
-      }
-      if (fileInput.files.length === 0) {
-        alert("الرجاء إرفاق صورة الإشعار أو ملف الـ PDF الخاص بالتحويل.");
-        return;
-      }
+      updateCartUI();
     }
 
-    let fulfillment = document.getElementById('fulfillmentType').value;
-    let address = document.getElementById('address').value.trim();
-    let deliveryFee = (fulfillment === "توصيل") ? 4000 : 0;
-    let total = subtotal + deliveryFee;
-    let notes = document.getElementById('notes').value.trim();
-    let orderSerial = generateOrderSerial();
+    function updateCartUI() {
+      const countBadge = document.getElementById("cartCountBadge");
+      const container = document.getElementById("cartItemsContainer");
+      const checkoutFooter = document.getElementById("cartCheckoutFooter");
+      const waDisplay = document.getElementById("cartWhatsAppDisplay");
 
-    let messageLines = [
-      `*طلب جديد - طيف اسناكس* 🍔`,
-      `*رقم الأوردر:* \`${orderSerial}\``,
-      `━━━━━━━━━━━━━━`,
-      `*👤 الاسم:* ${document.getElementById('name').value.trim()}`,
-      `*📱 الهاتف:* ${document.getElementById('phone').value.trim()}`,
-      `*🏠 الاستلام:* ${fulfillment}`,
-      fulfillment === "توصيل" ? `*📍 العنوان:* ${address}` : null,
-      `━━━━━━━━━━━━━━`,
-      `*🛒 الأصناف المطلوبة:*`,
-      ...detailsList,
-      notes ? `*📝 ملاحظات:* ${notes}` : null,
-      `━━━━━━━━━━━━━━`,
-      `*💳 طريقة الدفع:* ${paymentMethod}`,
-      transactionSerial ? `*🧾 رقم الإشعار:* ${transactionSerial}\n_(يرجى إرسال صورة/ملف الإشعار في هذه المحادثة لتأكيد الطلب)_` : null,
-      `*🚚 التوصيل:* ${deliveryFee.toLocaleString()} ج.س`,
-      `*💰 الإجمالي النهائي:* *${total.toLocaleString()} ج.س*`
-    ].filter(Boolean).join('\n');
+      if (waDisplay) {
+        waDisplay.textContent = STORE_CONFIG.whatsappNumbers.pricingDisplayLocal;
+      }
 
-    const encodedMsg = encodeURIComponent(messageLines);
-    const whatsappUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodedMsg}`;
-    
-    window.location.assign(whatsappUrl);
-  });
-</script>
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      countBadge.textContent = totalItems;
 
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 px-4">
+            <div class="w-16 h-16 rounded-2xl bg-stone-200/70 text-stone-400 flex items-center justify-center mx-auto mb-3">
+              <i class="ph ph-list-checks text-3xl"></i>
+            </div>
+            <h4 class="font-display font-bold text-stone-800 mb-1">قائمة الطلبات فارغة</h4>
+            <p class="text-xs text-stone-500">أضف منتجات من أي قسم (بما فيها شركاء طيف) لإرسالها في قائمة واحدة والاستفسار عن أسعارها وتوصيلها عبر واتساب.</p>
+          </div>
+        `;
+        checkoutFooter.classList.add("hidden");
+        return;
+      }
+
+      checkoutFooter.classList.remove("hidden");
+
+      container.innerHTML = cart.map(item => {
+        const product = PRODUCTS_DATA.find(p => p.id === item.productId);
+        if (!product) return "";
+
+        return `
+          <div class="bg-white p-3.5 rounded-2xl border border-stone-200 flex items-center justify-between gap-3 shadow-2xs">
+            <div class="flex-1 min-w-0">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-stone-100 text-stone-600 inline-block mb-1">
+                ${product.brandOrPartner}
+              </span>
+              <h5 class="font-bold text-sm text-stone-900 truncate">${product.title}</h5>
+              <p class="text-[11px] font-semibold text-emerald-700 mt-0.5">
+                السعر والتفاصيل عبر واتساب (${product.id})
+              </p>
+            </div>
+            <div class="flex items-center gap-2 bg-stone-100 p-1 rounded-xl">
+              <button onclick="changeCartQty('${product.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-stone-700 font-bold hover:bg-stone-200 flex items-center justify-center">-</button>
+              <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
+              <button onclick="changeCartQty('${product.id}', 1)" class="w-7 h-7 rounded-lg bg-taif-dark text-taif-gold font-bold hover:opacity-90 flex items-center justify-center">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // إرسال القائمة الموحدة للاستفسار والطلب عبر واتساب إلى 0914413674
+    function checkoutViaWhatsApp() {
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const address = document.getElementById("customerAddress").value.trim();
+      const notes = document.getElementById("customerNotes").value.trim();
+
+      if (!name || !phone || !address) {
+        showToast("يرجى إدخال الاسم ورقم الهاتف والعنوان لإرسال القائمة");
+        return;
+      }
+
+      const lines = cart.map((item, idx) => {
+        const p = PRODUCTS_DATA.find(prod => prod.id === item.productId);
+        const catInfo = CATEGORIES_DATA.find(c => c.id === p.category);
+        const catName = catInfo ? catInfo.shortName : p.category;
+        return `${idx + 1}. *${p.title}* (${p.id})\n   - القسم: ${catName}\n   - الجهة/الشريك: ${p.brandOrPartner}\n   - الكمية المطلوبة: ${item.qty}`;
+      });
+
+      const message = [
+        `🛍️ *قائمة استفسار وطلب جديدة — مجموعة طيف*`,
+        `--------------------------`,
+        `👤 *الاسم:* ${name}`,
+        `📱 *الهاتف:* ${phone}`,
+        `📍 *العنوان:* ${address}`,
+        notes ? `📝 *ملاحظات:* ${notes}` : null,
+        `--------------------------`,
+        `📋 *المنتجات المطلوبة (يرجى إفادتنا بالأسعار والتوفر):*`,
+        ...lines,
+        `--------------------------`,
+        `🚚 *الإدارة والتوصيل:* فريق مجموعة طيف`
+      ].filter(Boolean).join("\n");
+
+      const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumbers.pricingAndOrders}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+
+    /**
+     * =========================================================================
+     * [سابعاً: نوافذ شركاء طيف ولوحة الإدارة السريعة - Modals & Admin]
+     * =========================================================================
+     */
+    function openPartnerInfoModal() {
+      const modal = document.getElementById("partnerModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closePartnerInfoModal() {
+      const modal = document.getElementById("partnerModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function sendPartnerRequestWhatsApp() {
+      const text = encodeURIComponent("مرحباً إدارة مجموعة طيف، أرغب بالانضمام بمتجري إلى قسم «شركاء طيف» لعرض منتجاتنا وإدارتها عبر منصتكم.");
+      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumbers.pricingAndOrders}?text=${text}`, "_blank", "noopener,noreferrer");
+    }
+
+    function openAdminModal() {
+      document.getElementById("adminSnacksUrlInput").value = STORE_CONFIG.taifSnacksUrl;
+      document.getElementById("adminSalesWhatsappInput").value = STORE_CONFIG.whatsappNumbers.pricingAndOrders;
+      renderAdminProductsList();
+      refreshExportTextarea();
+      const modal = document.getElementById("adminModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById("adminModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function applyAdminSettings() {
+      const newUrl = document.getElementById("adminSnacksUrlInput").value.trim();
+      const newWa = document.getElementById("adminSalesWhatsappInput").value.trim();
+      if (newUrl) STORE_CONFIG.taifSnacksUrl = newUrl;
+      if (newWa) {
+        STORE_CONFIG.whatsappNumbers.pricingAndOrders = newWa;
+        STORE_CONFIG.whatsappNumbers.pricingDisplayLocal = newWa.startsWith("249") ? "0" + newWa.slice(3) : newWa;
+      }
+      syncExternalLinks();
+      renderCategoryBanner();
+      renderProducts();
+      updateCartUI();
+      refreshExportTextarea();
+      showToast("تم تحديث إعدادات الربط ورقم الواتساب بنجاح");
+    }
+
+    function addNewProductFromAdmin() {
+      const category = document.getElementById("newProdCategory").value;
+      const brand = document.getElementById("newProdBrand").value.trim() || "مجموعة طيف";
+      const title = document.getElementById("newProdTitle").value.trim();
+      const orderType = document.getElementById("newProdOrderType").value;
+      const badge = document.getElementById("newProdBadge").value.trim();
+      const desc = document.getElementById("newProdDesc").value.trim() || "منتج مختار بعناية ومتوفر للاستفسار والطلب عبر واتساب مجموعة طيف.";
+
+      if (!title) {
+        showToast("يرجى إدخال اسم المنتج أولاً");
+        return;
+      }
+
+      const newId = "ITEM-" + (PRODUCTS_DATA.length + 101);
+      PRODUCTS_DATA.unshift({
+        id: newId,
+        category,
+        subGroup: brand,
+        brandOrPartner: brand,
+        title,
+        description: desc,
+        orderType,
+        bookingWhatsapp: STORE_CONFIG.whatsappNumbers.taifDecor,
+        status: "available",
+        badge: badge || "جديد",
+        icon: category === "partners" ? "ph-storefront" : "ph-star"
+      });
+
+      // تنظيف الحقول وتحديث الواجهة
+      document.getElementById("newProdTitle").value = "";
+      document.getElementById("newProdDesc").value = "";
+      renderSubFilters();
+      renderProducts();
+      renderAdminProductsList();
+      refreshExportTextarea();
+      showToast("تمت إضافة المنتج الجديد للمتجر بنجاح");
+    }
+
+    function toggleProductStatus(productId) {
+      const item = PRODUCTS_DATA.find(p => p.id === productId);
+      if (!item) return;
+      item.status = item.status === "available" ? "out_of_stock" : "available";
+      renderProducts();
+      renderAdminProductsList();
+      refreshExportTextarea();
+    }
+
+    function renderAdminProductsList() {
+      const list = document.getElementById("adminProductsList");
+      list.innerHTML = PRODUCTS_DATA.map(p => `
+        <div class="py-2 flex items-center justify-between gap-2">
+          <div>
+            <span class="font-bold text-stone-800">${p.title}</span>
+            <span class="text-stone-400 mr-1">(${p.brandOrPartner})</span>
+          </div>
+          <button
+            onclick="toggleProductStatus('${p.id}')"
+            class="px-2.5 py-1 rounded-lg font-bold ${
+              p.status === 'available'
+                ? 'bg-emerald-100 text-emerald-800'
+                : 'bg-red-100 text-red-700'
+            }"
+          >
+            ${p.status === 'available' ? 'متاح (اضغط للإخفاء)' : 'نفدت الكمية (اضغط للتفعيل)'}
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function refreshExportTextarea() {
+      const area = document.getElementById("exportedDataTextarea");
+      const exportCode = `const STORE_CONFIG = ${JSON.stringify(STORE_CONFIG, null, 2)};\n\nlet PRODUCTS_DATA = ${JSON.stringify(PRODUCTS_DATA, null, 2)};`;
+      area.value = exportCode;
+    }
+
+    function copyExportedData() {
+      const area = document.getElementById("exportedDataTextarea");
+      area.select();
+      document.execCommand("copy");
+      showToast("تم نسخ كود البيانات المحدث إلى الحافظة");
+    }
+
+    // إظهار إشعار منبثق لطيف
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById("toastNotification");
+      const msgEl = document.getElementById("toastMessage");
+      msgEl.textContent = msg;
+      toast.classList.remove("translate-y-24", "opacity-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("translate-y-24", "opacity-0");
+      }, 3000);
+    }
+  </script>
 </body>
 </html>
